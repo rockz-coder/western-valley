@@ -1,0 +1,198 @@
+// Goldeneye: admin sidebar (navy, grouped) — design A2 AdminSidebar
+.nav.nav {
+  background: #1a1917;
+  border-right: 0;
+  color: #d9d4c8;
+}
+
+.nav .nav__scroll {
+  padding: 0;
+}
+
+.ge-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 100%;
+  padding: 20px 14px !important;
+  font-family: var(--font-body);
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 6px;
+    color: #fff;
+    text-decoration: none;
+    > span {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+  }
+  &__brand-name {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  &__brand-sub {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d9a521;
+    font-weight: 700;
+  }
+
+  &__groups {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  &__group-label {
+    margin: 0 0 6px;
+    padding: 0 10px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9a8a86;
+    font-weight: 700;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #d9d4c8;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+    &.is-active {
+      background: #262420;
+      color: #fff;
+      font-weight: 700;
+      .ge-nav__dot {
+        background: #d9a521;
+      }
+    }
+  }
+  &__link-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: transparent;
+  }
+  &__badge {
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 99px;
+    background: #262420;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    &.is-gold {
+      background: #d9a521;
+      color: #1a1917;
+    }
+  }
+
+  &__user {
+    margin-top: auto;
+    align-self: stretch;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    // Payload's logout button
+    a,
+    button {
+      color: #d9d4c8 !important;
+    }
+    svg {
+      color: #d9d4c8;
+    }
+  }
+  &__avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 99px;
+    background: #d9a521;
+    color: #1a1917;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  &__user-text {
+    flex: 1;
+    min-width: 0;
+  }
+  &__user-name {
+    display: block;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &__user-role {
+    font-size: 12px;
+  }
+}
+
+// Payload's header strip inside the sidebar (holds the close button): transparent, button on the right,
+// so our logo stays visible on the left (design: logo left, toggle right)
+.nav .nav__header {
+  background: transparent;
+  pointer-events: none;
+  width: 100%;
+}
+.nav .nav__header-content {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 14px;
+  button {
+    pointer-events: auto;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+  }
+}
+// Payload's top-bar toggle (the < button) sits at the far left: start the logo next to it
+.ge-nav__brand {
+  min-height: 44px;
+  margin-left: 40px;
+  margin-top: -8px;
+}

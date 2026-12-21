@@ -1,0 +1,482 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@config '../../../tailwind.config.mjs';
+
+@custom-variant dark (&:is([data-theme='dark'] *));
+@custom-variant sm (@media (width >= theme(--breakpoint-sm)));
+@custom-variant md (@media (width >= theme(--breakpoint-md)));
+@custom-variant lg (@media (width >= theme(--breakpoint-lg)));
+@custom-variant xl (@media (width >= theme(--breakpoint-xl)));
+@custom-variant 2xl (@media (width >= theme(--breakpoint-2xl)));
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: unset;
+    font-size: unset;
+  }
+}
+
+@plugin "@tailwindcss/typography";
+
+@source inline("lg:col-span-4");
+@source inline("lg:col-span-6");
+@source inline("lg:col-span-8");
+@source inline("lg:col-span-12");
+@source inline("border-border");
+@source inline("bg-card");
+@source inline("border-error");
+@source inline("bg-error/30");
+@source inline("border-success");
+@source inline("bg-success/30");
+@source inline("border-warning");
+@source inline("bg-warning/30");
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 86rem;
+  --font-mono: var(--font-geist-mono);
+  /* Pushpo: body font first (Manrope), Bangla falls back to Hind Siliguri */
+  --font-sans: var(--font-manrope), var(--font-geist-sans), var(--font-hind), sans-serif;
+}
+
+@layer utilities {
+  .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @variant sm {
+    .container {
+      max-width: var(--breakpoint-sm);
+    }
+  }
+
+  @variant md {
+    .container {
+      max-width: var(--breakpoint-md);
+      padding-inline: 2rem;
+    }
+  }
+
+  @variant lg {
+    .container {
+      max-width: var(--breakpoint-lg);
+    }
+  }
+
+  @variant xl {
+    .container {
+      max-width: var(--breakpoint-xl);
+    }
+  }
+
+  @variant 2xl {
+    .container {
+      max-width: var(--breakpoint-2xl);
+    }
+  }
+}
+
+:root {
+  --background: oklch(100% 0 0deg);
+  --foreground: oklch(14.5% 0 0deg);
+  --card: oklch(96.5% 0.005 265deg);
+  --card-foreground: oklch(14.5% 0 0deg);
+  --popover: oklch(100% 0 0deg);
+  --popover-foreground: oklch(14.5% 0 0deg);
+  --primary: oklch(20.5% 0 0deg);
+  --primary-foreground: oklch(98.5% 0 0deg);
+  --secondary: oklch(97% 0 0deg);
+  --secondary-foreground: oklch(20.5% 0 0deg);
+  --muted: oklch(97% 0 0deg);
+  --muted-foreground: oklch(55.6% 0 0deg);
+  --accent: oklch(97% 0 0deg);
+  --accent-foreground: oklch(20.5% 0 0deg);
+  --destructive: oklch(57.7% 0.245 27.325deg);
+  --destructive-foreground: oklch(57.7% 0.245 27.325deg);
+  --border: oklch(92.2% 0 0deg);
+  --input: oklch(92.2% 0 0deg);
+  --ring: oklch(70.8% 0 0deg);
+  --chart-1: oklch(64.6% 0.222 41.116deg);
+  --chart-2: oklch(60% 0.118 184.704deg);
+  --chart-3: oklch(39.8% 0.07 227.392deg);
+  --chart-4: oklch(82.8% 0.189 84.429deg);
+  --chart-5: oklch(76.9% 0.188 70.08deg);
+  --radius: 0.625rem;
+  --sidebar: oklch(98.5% 0 0deg);
+  --sidebar-foreground: oklch(14.5% 0 0deg);
+  --sidebar-primary: oklch(20.5% 0 0deg);
+  --sidebar-primary-foreground: oklch(98.5% 0 0deg);
+  --sidebar-accent: oklch(97% 0 0deg);
+  --sidebar-accent-foreground: oklch(20.5% 0 0deg);
+  --sidebar-border: oklch(92.2% 0 0deg);
+  --sidebar-ring: oklch(70.8% 0 0deg);
+  --success: oklch(78% 0.08 200deg);
+  --warning: oklch(89% 0.1 75deg);
+  --error: oklch(75% 0.15 25deg);
+}
+
+[data-theme='dark'] {
+  --background: oklch(14.5% 0 0deg);
+  --foreground: oklch(98.5% 0 0deg);
+  --card: oklch(17% 0 0deg);
+  --card-foreground: oklch(98.5% 0 0deg);
+  --popover: oklch(14.5% 0 0deg);
+  --popover-foreground: oklch(98.5% 0 0deg);
+  --primary: oklch(98.5% 0 0deg);
+  --primary-foreground: oklch(20.5% 0 0deg);
+  --secondary: oklch(26.9% 0 0deg);
+  --secondary-foreground: oklch(98.5% 0 0deg);
+  --muted: oklch(26.9% 0 0deg);
+  --muted-foreground: oklch(70.8% 0 0deg);
+  --accent: oklch(26.9% 0 0deg);
+  --accent-foreground: oklch(98.5% 0 0deg);
+  --destructive: oklch(39.6% 0.141 25.723deg);
+  --destructive-foreground: oklch(63.7% 0.237 25.331deg);
+  --border: oklch(26.9% 0 0deg);
+  --input: oklch(26.9% 0 0deg);
+  --ring: oklch(43.9% 0 0deg);
+  --chart-1: oklch(48.8% 0.243 264.376deg);
+  --chart-2: oklch(69.6% 0.17 162.48deg);
+  --chart-3: oklch(76.9% 0.188 70.08deg);
+  --chart-4: oklch(62.7% 0.265 303.9deg);
+  --chart-5: oklch(64.5% 0.246 16.439deg);
+  --sidebar: oklch(20.5% 0 0deg);
+  --sidebar-foreground: oklch(98.5% 0 0deg);
+  --sidebar-primary: oklch(48.8% 0.243 264.376deg);
+  --sidebar-primary-foreground: oklch(98.5% 0 0deg);
+  --sidebar-accent: oklch(26.9% 0 0deg);
+  --sidebar-accent-foreground: oklch(98.5% 0 0deg);
+  --sidebar-border: oklch(26.9% 0 0deg);
+  --sidebar-ring: oklch(43.9% 0 0deg);
+  --success: oklch(28% 0.1 200deg);
+  --warning: oklch(35% 0.08 70deg);
+  --error: oklch(45% 0.1 25deg);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground min-h-[100vh] flex flex-col;
+  }
+}
+
+html {
+  opacity: 0;
+}
+
+html[data-theme='dark'],
+html[data-theme='light'] {
+  opacity: initial;
+}
+
+/* Pushpo: page background (Western Valley: stone white) */
+html[data-theme='light'] body {
+  background: var(--color-ge-paper);
+  color: var(--color-ge-ink);
+}
+
+/* ------------------------------------------------------------------
+   Western Valley design tokens — owner's Option 3: charcoal, logo gold and logo red
+   on a stone-white page, Marcellus headings, square corners.
+   Draft: D:\goldeneye-website\project-sources\land-western-valley-options\option-3-charcoal-gold.html
+   The class names stay "ge-*" (shared code), e.g. bg-ge-ink, text-ge-gold.
+     ge-ink    = charcoal (text, dark sections)    ge-navy = deepest charcoal (footer)
+     ge-navy-2 = charcoal (dark cards)              ge-gold = logo gold (accents, numbers strip)
+     ge-gold-light = bright gold (gold on dark)     ge-gold-ink = gold text on white
+     ge-brass  = logo red (the *word* in headings)  ge-cta = logo red (white-text buttons)
+------------------------------------------------------------------- */
+@theme {
+  --color-ge-ink: #1f1d1a;
+  --color-ge-navy: #161513;
+  --color-ge-navy-2: #262420;
+  --color-ge-gold: #d9a521;
+  --color-ge-gold-soft: #f6eed6;
+  --color-ge-gold-ink: #8a6107;
+  --color-ge-gold-light: #f2c64f;
+  --color-ge-brass: #b0222b;
+  /* logo red for buttons with white text */
+  --color-ge-cta: #b0222b;
+  --color-ge-paper: #f8f7f4;
+  --color-ge-paper-2: #efede7;
+  --color-ge-line: #e3e0d8;
+  --color-ge-muted: #67635b;
+  --color-ge-ok: #1f6b4a;
+  --color-ge-ok-bg: #e3f1e9;
+  --color-ge-warn: #8f4e10;
+  --color-ge-warn-bg: #f8ead9;
+  --color-ge-sold: #77726a;
+  --color-ge-sold-bg: #e9e6df;
+  --font-display: var(--font-marcellus), Georgia, var(--font-hind), serif;
+  --font-body: var(--font-manrope), system-ui, var(--font-hind), sans-serif;
+  --font-bangla: var(--font-hind), sans-serif;
+  --ease-ge: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Western Valley: square corners everywhere (Option 3); rounded-full stays round */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+}
+
+@layer components {
+  /* Display headings (Playfair Display, one weight everywhere like the draft) */
+  .ge-disp {
+    font-family: var(--font-display);
+    letter-spacing: -0.012em;
+    font-weight: 400 !important;
+    /* Pushpo: straight (lining) numbers, easier to read in prices */
+    font-feature-settings: 'lnum' 1;
+  }
+  /* Western Valley: Marcellus has no italic — the *word* is red (gold on dark), upright */
+  .ge-disp em {
+    font-style: normal;
+  }
+  /* Nav link with gold underline on hover / active */
+  .ge-navlink {
+    position: relative;
+    text-decoration: none;
+  }
+  .ge-navlink::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    background: var(--color-ge-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-ge);
+  }
+  .ge-navlink:hover::after,
+  .ge-navlink[data-active='true']::after {
+    transform: scaleX(1);
+  }
+  /* Buttons lift a little on hover; the arrow slides */
+  .ge-btn {
+    transition:
+      transform 0.35s var(--ease-ge),
+      background-color 0.3s,
+      color 0.3s,
+      box-shadow 0.35s;
+    cursor: pointer;
+  }
+  .ge-btn:hover {
+    transform: translateY(-2px);
+  }
+  .ge-btn .ge-arr {
+    transition: transform 0.35s var(--ease-ge);
+  }
+  .ge-btn:hover .ge-arr {
+    transform: translateX(4px);
+  }
+  /* Cards lift and their image zooms */
+  .ge-lift {
+    transition:
+      transform 0.5s var(--ease-ge),
+      box-shadow 0.5s var(--ease-ge);
+  }
+  .ge-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 56px -30px rgba(22,21,19, 0.4);
+  }
+  .ge-zoom {
+    overflow: hidden;
+  }
+  .ge-zoom img {
+    transition: transform 1s var(--ease-ge);
+  }
+  .ge-lift:hover .ge-zoom img,
+  .ge-zoom:hover img {
+    transform: scale(1.05);
+  }
+  .ge-wrap {
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 860px) {
+    .ge-wrap {
+      padding-inline: 40px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ge-btn,
+  .ge-lift,
+  .ge-zoom img,
+  .ge-navlink::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Goldeneye: hero image slow zoom-out and title rise (design: .kb / .ln) */
+@keyframes ge-kb {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+@keyframes ge-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@layer components {
+  .ge-kb {
+    animation: ge-kb 2.6s var(--ease-ge) both;
+  }
+  .ge-rise {
+    animation: ge-rise 0.85s var(--ease-ge) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ge-kb,
+  .ge-rise {
+    animation: none !important;
+  }
+}
+
+/* Goldeneye: pulsing ring (master plan hotspot, "only N remain" dot) — design: .pulse */
+@keyframes ge-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(176,34,43, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(176,34,43, 0);
+  }
+}
+@layer components {
+  .ge-pulse {
+    animation: ge-pulse 1.8s ease-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ge-pulse {
+    animation: none !important;
+  }
+}
+
+/* Goldeneye: moving text strip (home awards / partners) — design: .marq */
+@keyframes ge-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@layer components {
+  .ge-marquee {
+    display: flex;
+    width: max-content;
+    animation: ge-marquee 40s linear infinite;
+  }
+  .ge-marquee:hover {
+    animation-play-state: paused;
+  }
+  /* sliders: scroll without a visible scrollbar */
+  .ge-noscroll {
+    scrollbar-width: none;
+  }
+  .ge-noscroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ge-marquee {
+    animation: none !important;
+  }
+}
+
+/* Pushpo: red buttons get a soft gradient (white text stays readable) */
+.bg-ge-cta {
+  background-image: linear-gradient(180deg, #bf2731 0%, #a11d26 100%);
+}
+
+/* Western Valley: gold button with charcoal text (main buttons in Option 3) */
+.ge-goldbtn {
+  background-image: linear-gradient(180deg, #e6b32f 0%, #cf981a 100%);
+  color: #1a1712 !important;
+}
+
+/* Western Valley: square corners (Option 3). Fixed radii written in the code
+   (rounded-[22px] …) and the pill buttons become square; circles (rounded-full
+   that are as wide as high) stay round. */
+[class*='rounded-['],
+[class*='rounded-t-['],
+[class*='rounded-b-['] {
+  border-radius: 0 !important;
+}
+[class*='rounded-[45%]'] {
+  border-radius: 45% !important;
+}
+.ge-btn:not(.ge-round) {
+  border-radius: 0 !important;
+}

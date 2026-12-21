@@ -1,0 +1,31 @@
+build
+dist / media
+node_modules
+.DS_Store
+.env
+.next
+next-env.d.ts
+.vercel
+
+# Payload default media upload directory
+public/media/
+
+public/robots.txt
+public/sitemap*.xml
+
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Design files and prompts (never commit)
+project-sources/
+
+# TypeScript build cache
+tsconfig.tsbuildinfo
+
+# Local demo images for npm run seed (from the design files, never commit)
+/.seed-images/
