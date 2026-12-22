@@ -118,7 +118,12 @@ export const homePage = (ids: Ids, _visitFormId: number | null) => ({
         ['60', '৬০', ' ft', 'Main boulevard', 'প্রধান বুলেভার্ড'],
         ['25', '২৫', ' min', 'From Gabtoli', 'গাবতলী থেকে'],
         ['3', '৩', '', 'Phases · 2 open now', 'ফেজ · ২টি এখন চালু'],
-      ].map(([v, vb, s, t, tb]) => ({ value: l(v, vb), suffix: l(s, s), label: l(t, tb) })),
+      ].map(([v, vb, s, t, tb]) => ({
+        value: l(v, vb),
+        // Western Valley: Bangla units
+        suffix: l(s, s === ' ft' ? ' ফুট' : s === ' min' ? ' মিনিট' : s),
+        label: l(t, tb),
+      })),
     },
     {
       blockType: 'geProjects',

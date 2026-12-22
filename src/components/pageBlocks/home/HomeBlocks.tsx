@@ -163,7 +163,7 @@ export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
                     className="flex-1 border-l border-white/15 pl-5 first:border-l-0 first:pl-0"
                     key={label}
                   >
-                    <dd className="ge-disp m-0 text-[26px] leading-tight text-ge-gold-light md:text-[30px]">
+                    <dd className="ge-disp m-0 text-[21px] leading-tight text-ge-gold-light sm:text-[26px] md:text-[30px]">
                       {value}
                     </dd>
                     <dt className="mt-1 text-[13px] font-semibold text-[#d9d4c8]">{label}</dt>

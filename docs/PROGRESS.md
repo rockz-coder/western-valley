@@ -2,7 +2,7 @@
 
 | Phase | What | Status | Tag |
 |---|---|---|---|
-| 1 | New land-only site from the Pushpodhara code (with its Bangla front end): Western Valley logo, owner's Option 3 design (charcoal, gold & red, split hero), Hemayetpur demo data | Code done — waiting for the database | `phase-1` |
+| 1 | New land-only site from the Pushpodhara code (with its Bangla front end): Western Valley logo, owner's Option 3 design (charcoal, gold & red, split hero), Hemayetpur demo data | Done | `phase-1` |
 
 ## Phase 1 — Dhaka Western Valley setup
 
@@ -20,6 +20,13 @@
 **Assumptions / notes**
 - Company name written as "Dhaka Western Valley" (no "Ltd."), like the sign. Phone numbers, emails, addresses, prices and facts are **placeholders**.
 - The 9 generated demo projects keep other place names; remove them with `npm run seed:remove`.
+
+**After the first run (database connected, 2026-12-22)**
+- Own Neon database (us-east-2). The first start made the tables (~10 minutes from Dhaka); then `npm run seed` (12 land projects, 10 pages) and `npm run seed:bangla` (Bangla header, footer, forms, page SEO).
+- Checked: all pages give 200 in English and Bangla (home, land projects, the three phases, about, contact, book a visit, installment calculator, buyer's guide, after-sales, plot owner stories, privacy, terms); no browser errors; phone width fits.
+- Fixed: the highlighted heading word is upright (Marcellus has no italic); Bangla units in the numbers strip (৬০ ফুট, ২৫ মিনিট); the home page title no longer repeats the brand name.
+- **Admin user:** open `/admin` and create the first user yourself (or `npm run user:password` later).
+- Dev server: when the schema has not changed, start it with `$env:PAYLOAD_MIGRATING='true'; npm run dev` (skips the slow table check).
 
 ---
 

@@ -5,7 +5,7 @@ import { cn } from '@/utilities/ui'
 
 /*
  * Goldeneye: tiny text helpers for the page blocks (no rich text editor needed).
- *   *word*   → italic red word (Pushpo)     **word** → bold word     new line → new line
+ *   *word*   → red word (Western Valley: upright; gold on dark)     **word** → bold word     new line → new line
  */
 
 export const asMedia = (value: unknown): MediaType | null =>
@@ -22,7 +22,8 @@ export const inline = (text: string, goldClass = 'text-ge-brass'): React.ReactNo
       )
     if (/^\*[^*]+\*$/.test(part))
       return (
-        <em className={cn('italic', goldClass)} key={i}>
+        // Western Valley: upright, coloured word (Marcellus has no italic)
+        <em className={cn('not-italic', goldClass)} key={i}>
           {part.slice(1, -1)}
         </em>
       )

@@ -41,7 +41,7 @@ export const BN: Record<string, string> = {
   'Head office': 'প্রধান কার্যালয়',
   'House 12, Road 7, Sector 4\nUttara, Dhaka 1230': 'বাড়ি ১২, রোড ৭, সেক্টর ৪\nউত্তরা, ঢাকা ১২৩০',
   'Sat–Thu, 10:00 am – 7:00 pm': 'শনি–বৃহস্পতি, সকাল ১০টা – সন্ধ্যা ৭টা',
-  '© 2026 Dhaka Western Valley Prices and availability subject to change.':
+  '© 2026 Dhaka Western Valley. Prices and availability subject to change.':
     '© ২০২৬ ঢাকা ওয়েস্টার্ন ভ্যালি। দাম ও প্লটের প্রাপ্যতা পরিবর্তন হতে পারে।',
   'Privacy policy': 'গোপনীয়তা নীতি',
   'Terms & conditions': 'শর্তাবলি',
