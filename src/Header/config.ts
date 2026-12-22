@@ -168,7 +168,7 @@ export const Header: GlobalConfig = {
               label: false,
               admin: {
                 description:
-                  'The panel that opens from the "Projects" menu item. Later this can list properties automatically.',
+                  'The panel that opens from the "Projects" menu item. It lists your published projects automatically.',
               },
               fields: [
                 {
@@ -210,7 +210,11 @@ export const Header: GlobalConfig = {
                   type: 'array',
                   label: 'Project cards',
                   maxRows: 6,
-                  admin: { initCollapsed: true },
+                  admin: {
+                    initCollapsed: true,
+                    description:
+                      'Leave empty = your published projects are listed automatically. Add cards only to show your own list instead.',
+                  },
                   fields: [
                     {
                       name: 'image',

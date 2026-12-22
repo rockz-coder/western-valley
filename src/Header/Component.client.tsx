@@ -12,11 +12,14 @@ import { useLocale, useT } from '@/i18n/client'
 import { linkHref, telHref } from '@/utilities/linkHref'
 import { cn } from '@/utilities/ui'
 import { HeaderNav } from './Nav'
+import type { MenuProject } from './menuProjects'
 import { ProjectsMenu } from './ProjectsMenu'
 import { MobileMenu } from './MobileMenu'
 import { ArrowIcon, MailIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from './icons'
 
 interface HeaderClientProps {
+  /** Western Valley: published projects, used when no cards are typed in the admin */
+  projects?: MenuProject[]
   data: Header
 }
 
@@ -26,7 +29,7 @@ interface HeaderClientProps {
  * When a page sets the header theme to "dark" (for example a full-image hero),
  * the main bar becomes transparent with white text ("overlay" look in the design).
  */
-export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
+export const HeaderClient: React.FC<HeaderClientProps> = ({ data, projects }) => {
   /* Storing the value in a useState to avoid hydration errors */
   const [theme, setTheme] = useState<string | null>(null)
   const { headerTheme, setHeaderTheme } = useHeaderTheme()
@@ -185,7 +188,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
         </div>
       </div>
 
-      {projectsOpen && <ProjectsMenu menu={data?.projectsMenu} />}
+      {projectsOpen && <ProjectsMenu menu={data?.projectsMenu} projects={projects} />}
 
       {menuOpen && (
         <MobileMenu

@@ -1,6 +1,6 @@
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
 
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 
 import type { Project } from '../../../payload-types'
 
@@ -14,6 +14,7 @@ export const revalidateProject: CollectionAfterChangeHook<Project> = ({
   if (context.disableRevalidate) return doc
   // The All properties page lists every published property
   if (doc._status === 'published' || previousDoc?._status === 'published') {
+    revalidateTag('header-projects', 'max') // Western Valley: the Projects dropdown in the menu
     revalidatePath('/projects')
     // Pages can show properties (Portfolio block, contact form property list)
     revalidatePath('/[slug]', 'page')
@@ -38,6 +39,7 @@ export const revalidateProjectDelete: CollectionAfterDeleteHook<Project> = ({
   req: { context },
 }) => {
   if (!context.disableRevalidate && doc?.slug) {
+    revalidateTag('header-projects', 'max')
     revalidatePath(`/projects/${doc.slug}`)
     revalidatePath('/projects')
   }

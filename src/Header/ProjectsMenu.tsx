@@ -6,13 +6,31 @@ import React from 'react'
 import type { Header } from '@/payload-types'
 
 import { getMediaUrl } from '@/utilities/getMediaUrl'
+import { cn } from '@/utilities/ui'
 
-type Props = { menu: Header['projectsMenu'] }
+import type { MenuProject } from './menuProjects'
+
+type Props = { menu: Header['projectsMenu']; projects?: MenuProject[] }
 
 /** Goldeneye: the white dropdown panel under the header ("Projects" menu item). */
-export const ProjectsMenu: React.FC<Props> = ({ menu }) => {
+export const ProjectsMenu: React.FC<Props> = ({ menu, projects = [] }) => {
   if (!menu) return null
-  const items = menu.items || []
+  // Western Valley: cards typed in the admin win; otherwise the published projects are listed
+  const typed: MenuProject[] = (menu.items || []).map((item, i) => {
+    const image = item.image && typeof item.image === 'object' ? item.image : null
+    return {
+      id: i,
+      name: item.name,
+      sub: [item.area, item.status].filter(Boolean).join(' · '),
+      url: item.url || '#',
+      image: image?.url
+        ? getMediaUrl(image.sizes?.medium?.url || image.url, image.updatedAt)
+        : null,
+    }
+  })
+  const items = typed.length ? typed : projects
+  // Up to 6 projects: photo cards. More: a compact list with small photos.
+  const compact = items.length > 6
 
   return (
     <div
@@ -37,31 +55,44 @@ export const ProjectsMenu: React.FC<Props> = ({ menu }) => {
         </div>
 
         {items.length > 0 && (
-          <div className="grid flex-[1_1_700px] grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-[18px]">
-            {items.map((item, i) => {
-              const image = item.image && typeof item.image === 'object' ? item.image : null
-              const sub = [item.area, item.status].filter(Boolean).join(' · ')
-              return (
-                <Link
-                  className="ge-lift flex flex-col gap-2.5 rounded-[14px] no-underline"
-                  href={item.url || '#'}
-                  key={item.id || i}
+          <div
+            className={cn(
+              'grid flex-[1_1_700px]',
+              compact
+                ? 'max-h-[calc(100vh-260px)] grid-cols-3 content-start gap-x-6 gap-y-2 overflow-y-auto'
+                : 'grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-[18px]',
+            )}
+          >
+            {items.map((item) => (
+              <Link
+                className={cn(
+                  'no-underline',
+                  compact
+                    ? 'flex items-center gap-3.5 rounded-xl p-2 transition-colors hover:bg-ge-paper'
+                    : 'ge-lift flex flex-col gap-2.5 rounded-[14px]',
+                )}
+                href={item.url}
+                key={item.id}
+              >
+                <span
+                  className={cn(
+                    'ge-zoom block overflow-hidden bg-ge-navy',
+                    compact ? 'h-[60px] w-20 shrink-0 rounded-lg' : 'aspect-[4/3] rounded-xl',
+                  )}
                 >
-                  <span className="ge-zoom block aspect-[4/3] rounded-xl bg-ge-navy">
-                    {image?.url && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        alt={image.alt || item.name}
-                        className="h-full w-full object-cover"
-                        src={getMediaUrl(image.sizes?.medium?.url || image.url, image.updatedAt)}
-                      />
-                    )}
-                  </span>
-                  <span className="text-[15px] font-semibold">{item.name}</span>
-                  {sub && <span className="-mt-1.5 text-[13px] text-ge-muted">{sub}</span>}
-                </Link>
-              )
-            })}
+                  {item.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img alt="" className="h-full w-full object-cover" src={item.image} />
+                  )}
+                </span>
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="text-[15px] font-semibold leading-snug">{item.name}</span>
+                  {item.sub && (
+                    <span className="text-[13px] leading-snug text-ge-muted">{item.sub}</span>
+                  )}
+                </span>
+              </Link>
+            ))}
           </div>
         )}
       </div>

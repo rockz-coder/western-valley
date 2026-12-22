@@ -4235,13 +4235,16 @@ export interface Header {
       }[]
     | null;
   /**
-   * The panel that opens from the "Projects" menu item. Later this can list properties automatically.
+   * The panel that opens from the "Projects" menu item. It lists your published projects automatically.
    */
   projectsMenu?: {
     eyebrow?: string | null;
     heading?: string | null;
     linkLabel?: string | null;
     linkUrl?: string | null;
+    /**
+     * Leave empty = your published projects are listed automatically. Add cards only to show your own list instead.
+     */
     items?:
       | {
           image?: (number | null) | Media;
