@@ -1,0 +1,150 @@
+/**
+ * Western Valley: the page "Home 2" (/home-2 and /bn/home-2) with the home design "The drive west".
+ * It copies the sections, texts and photos of the Home page, so nothing has to be typed again.
+ *
+ *   npm run home:drive                 save the page as a DRAFT
+ *   npm run home:drive -- --publish    publish it
+ *
+ * The Home page and all other pages are not changed. Run again: a page that is there is left alone.
+ */
+import config from '@payload-config'
+import { getPayload } from 'payload'
+
+import type { Page } from '@/payload-types'
+
+const publish = process.argv.includes('--publish')
+const context = { disableRevalidate: true }
+
+/** The drive: Gabtoli, the highway, the gate, the three phases, then size and price, tour, visit. */
+const ORDER = [
+  'geHomeHero',
+  'geStats',
+  'geSteps',
+  'geProjects',
+  'geFlatSizes',
+  'geEmi',
+  'geTracker',
+  'geCtaBand',
+]
+type Texts = Record<string, { heading?: string; text?: string }>
+const TEXTS: Record<'en' | 'bn', Texts> = {
+  en: {
+    geHomeHero: {
+      heading: 'Go west.\n*Your land is there.*',
+      text: 'A planned town of 350 bigha at Hemayetpur, Savar. Scroll and the car takes you there.',
+    },
+    geFlatSizes: {
+      heading: 'Pick a plot\n*on this street.*',
+      text: 'All plots are drawn to the same scale. Choose one and see what you pay, from booking to registry.',
+    },
+  },
+  bn: {
+    geHomeHero: {
+      heading: 'পশ্চিমে চলুন।\n*আপনার জমি সেখানেই।*',
+      text: 'হেমায়েতপুর, সাভারে ৩৫০ বিঘার পরিকল্পিত শহর। স্ক্রল করুন, গাড়ি আপনাকে নিয়ে যাবে।',
+    },
+    geFlatSizes: {
+      heading: 'এই রাস্তা থেকে\n*একটি প্লট বেছে নিন।*',
+      text: 'সব প্লট একই স্কেলে আঁকা। একটি বেছে নিন, দেখুন বুকিং থেকে রেজিস্ট্রি পর্যন্ত কত দেবেন।',
+    },
+  },
+}
+
+/** Without the ids of the copied sections, so the new page gets its own. */
+const copy = (v: unknown): unknown =>
+  Array.isArray(v)
+    ? v.map(copy)
+    : v && typeof v === 'object'
+      ? Object.fromEntries(
+          Object.entries(v)
+            .filter(([k]) => k !== 'id')
+            .map(([k, x]) => [k, copy(x)]),
+        )
+      : v
+
+const run = async () => {
+  const payload = await getPayload({ config })
+  const find = async (slug: string, locale: 'en' | 'bn' = 'en') =>
+    (
+      await payload.find({
+        collection: 'pages',
+        where: { slug: { equals: slug } },
+        depth: 0,
+        limit: 1,
+        draft: true,
+        locale,
+      })
+    ).docs[0]
+
+  const old = await find('home-2')
+  if (old) {
+    if (publish && old._status !== 'published') {
+      await payload.update({ collection: 'pages', id: old.id, context, data: { _status: 'published' } })
+      console.log('Home 2 was a draft, now it is published.')
+    } else console.log('Home 2 is already there, nothing changed.')
+    process.exit(0)
+  }
+
+  const home = await find('home')
+  if (!home) throw new Error('The Home page was not found.')
+  const inOrder = (page: Page, texts: Texts) =>
+    ORDER.flatMap((type) => {
+      const block = page.layout.find((x) => x.blockType === type)
+      return block ? [{ ...(copy(block) as object), ...texts[type] }] : []
+    }) as Page['layout']
+
+  const page = await payload.create({
+    collection: 'pages',
+    context,
+    draft: !publish,
+    data: {
+      title: 'Home 2',
+      slug: 'home-2',
+      hero: { type: 'none' },
+      homeDesign: 'drive',
+      layout: inOrder(home, TEXTS.en),
+      meta: {
+        title: 'Dhaka Western Valley: plots at Hemayetpur, Savar',
+        description:
+          'A planned town of residential plots, 25 minutes from Gabtoli. See the phases, sizes and installments.',
+      },
+      _status: publish ? 'published' : 'draft',
+    },
+  })
+  // The same sections in Bangla: Bangla words, with the ids of the new page
+  const bangla = await find('home', 'bn')
+  const withIds = (text: unknown, ids: unknown): unknown => {
+    if (Array.isArray(text) && Array.isArray(ids)) return text.map((x, i) => withIds(x, ids[i]))
+    if (text && typeof text === 'object' && ids && typeof ids === 'object') {
+      const old = ids as Record<string, unknown>
+      const next = Object.fromEntries(Object.entries(text).map(([k, x]) => [k, withIds(x, old[k])]))
+      return 'id' in old ? { ...next, id: old.id } : next
+    }
+    return text
+  }
+  const made = await payload.findByID({ collection: 'pages', id: page.id, depth: 0, draft: true })
+  await payload.update({
+    collection: 'pages',
+    id: page.id,
+    context,
+    draft: !publish,
+    locale: 'bn',
+    data: {
+      title: 'হোম ২',
+      layout: withIds(inOrder(bangla, TEXTS.bn), made.layout) as Page['layout'],
+      meta: {
+        title: 'ঢাকা ওয়েস্টার্ন ভ্যালি: হেমায়েতপুর, সাভারে প্লট',
+        description:
+          'গাবতলী থেকে ২৫ মিনিটে পরিকল্পিত আবাসিক প্লটের শহর। দেখুন ফেজ, মাপ ও কিস্তি।',
+      },
+      _status: publish ? 'published' : 'draft',
+    },
+  })
+  console.log(`Home 2 is saved as a ${publish ? 'published page' : 'draft'}: /home-2`)
+  process.exit(0)
+}
+
+run().catch((e) => {
+  console.error(e)
+  process.exit(1)
+})

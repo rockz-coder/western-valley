@@ -38,7 +38,7 @@ export async function Footer({ locale = 'en' }: { locale?: Locale }) {
   const navItems = footerData?.navItems || []
 
   return (
-    <footer className="relative mt-auto overflow-hidden bg-ge-navy font-body text-[#dcd7cc]">
+    <footer className="ge-footer relative mt-auto overflow-hidden bg-ge-navy font-body text-[#dcd7cc]">
       <div className="ge-wrap pt-[88px]">
         {/* ---------- Newsletter band ---------- */}
         {newsletter?.enabled !== false && (

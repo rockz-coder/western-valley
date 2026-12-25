@@ -122,6 +122,22 @@ export const Pages: CollectionConfig<'pages'> = {
         position: 'sidebar',
       },
     },
+    {
+      // Western Valley: a complete other look for the home page (src/components/homeDrive)
+      name: 'homeDesign',
+      type: 'select',
+      label: 'Home page design',
+      defaultValue: 'standard',
+      options: [
+        { label: 'Standard page', value: 'standard' },
+        { label: 'The drive west (3D road from Gabtoli)', value: 'drive' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description:
+          'Only for home pages. The sections, texts, photos and prices stay the same; this changes how they look.',
+      },
+    },
     slugField(),
     demoField, // Goldeneye: marks pages made by `npm run seed`
     {

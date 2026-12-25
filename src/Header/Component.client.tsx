@@ -76,7 +76,10 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, projects }) =>
 
   return (
     <header
-      className={cn('relative z-60 w-full font-body', overlay ? 'text-white' : 'text-ge-ink')}
+      className={cn(
+        'ge-header relative z-60 w-full font-body',
+        overlay ? 'text-white' : 'text-ge-ink',
+      )}
       {...(theme ? { 'data-theme': theme } : {})}
     >
       {/* ---------- Top bar ---------- */}

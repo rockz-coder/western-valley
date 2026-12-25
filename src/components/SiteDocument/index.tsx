@@ -1,7 +1,14 @@
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
-import { Hind_Siliguri, Manrope, Marcellus, Zilla_Slab } from 'next/font/google'
+import {
+  Baloo_Da_2,
+  Hind_Siliguri,
+  Manrope,
+  Marcellus,
+  Overpass,
+  Zilla_Slab,
+} from 'next/font/google'
 import { draftMode } from 'next/headers'
 import React from 'react'
 
@@ -15,6 +22,7 @@ import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 
 import '@/app/(frontend)/globals.css'
+import '@/app/(frontend)/home-drive.css' // Western Valley: home design "The drive west"
 
 // Western Valley fonts (owner's Option 3): Marcellus headings, Manrope text,
 // Zilla Slab for the logo words (like the sign).
@@ -23,6 +31,21 @@ const marcellus = Marcellus({
   weight: '400',
   variable: '--font-marcellus',
   display: 'swap',
+})
+// The home design "The drive west": Overpass is made after road-sign letters
+const overpass = Overpass({
+  subsets: ['latin'],
+  weight: 'variable',
+  variable: '--font-overpass',
+  display: 'swap',
+  preload: false,
+})
+const baloo = Baloo_Da_2({
+  subsets: ['bengali'],
+  weight: 'variable',
+  variable: '--font-baloo',
+  display: 'swap',
+  preload: false,
 })
 const zilla = Zilla_Slab({
   subsets: ['latin'],
@@ -66,6 +89,8 @@ export async function SiteDocument({
         zilla.variable,
         manrope.variable,
         hind.variable,
+        overpass.variable,
+        baloo.variable,
       )}
       data-locale={locale}
       lang={htmlLang(locale)}
