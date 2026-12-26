@@ -337,3 +337,7 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - **Wishlist, share, compare** buttons and the listing map view from the design (removed for now by the owner).
 - **Security packages / hardening**, backups, deployment and production database migrations (dev uses Payload's automatic schema push).
 - **Multi-site** (not planned: single website).
+
+## New home page live (27 Dec 2026)
+- The new design is now the Home page `/`. The old home page is kept in Pages as **Home (old design)** (`/home-old`, not published).
+- `npm run home:switch -- --back` puts the old one back; the website shows it after the next deploy.
