@@ -123,14 +123,14 @@ export const Pages: CollectionConfig<'pages'> = {
       },
     },
     {
-      // Western Valley: a complete other look for the home page (src/components/homeDrive)
+      // Western Valley: a complete other look for the home page (src/components/homeTown)
       name: 'homeDesign',
       type: 'select',
       label: 'Home page design',
       defaultValue: 'standard',
       options: [
         { label: 'Standard page', value: 'standard' },
-        { label: 'The drive west (3D road from Gabtoli)', value: 'drive' },
+        { label: 'The living master plan (3D town with your plots)', value: 'town' },
       ],
       admin: {
         position: 'sidebar',

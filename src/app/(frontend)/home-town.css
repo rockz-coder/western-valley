@@ -1,0 +1,979 @@
+/*
+ * Western Valley: home design "The living master plan". Everything is inside .wv, no other page changes.
+ * The town behind the page is drawn by src/components/homeTown/world.js.
+ */
+body:has(.wv) .ge-header,
+body:has(.wv) .ge-footer {
+  display: none;
+}
+.wv {
+  --coal: #1f1d1a;
+  --gold: #f2c64f;
+  --red: #b0222b;
+  --pad: clamp(20px, 4.4vw, 76px);
+  --top: 78px;
+  position: relative;
+  isolation: isolate;
+  color: var(--coal);
+  font-family: var(--font-overpass), var(--font-baloo), var(--font-hind), sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.wv p,
+.wv dl,
+.wv dd,
+.wv ul,
+.wv ol,
+.wv h1,
+.wv h2,
+.wv h3,
+.wv blockquote {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wv a {
+  color: inherit;
+}
+.wv :focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+.wv-world {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, #fff, #eaf0f5 50%, #dfe8ef);
+}
+.wv.still .wv-world {
+  background: linear-gradient(90deg, #fff 22%, #ffffffd9 40%, #fff0 62%), url('/brand/town-from-the-sky.jpg') right / cover #dfe8ef;
+}
+.wv-world canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.wv.live .wv-world canvas {
+  opacity: 1;
+}
+.wv h1,
+.wv h2,
+.wv h3 {
+  font-family: var(--font-overpass), var(--font-baloo), sans-serif;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.wv h1 {
+  font-size: clamp(46px, 5.7vw, 104px);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.wv h2 {
+  font-size: clamp(38px, 4.4vw, 76px);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+[data-locale='bn'] .wv h1 {
+  font-size: clamp(42px, 5.1vw, 92px);
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+[data-locale='bn'] .wv h2 {
+  font-size: clamp(34px, 3.9vw, 66px);
+  letter-spacing: 0;
+  line-height: 1.16;
+}
+.wv .wv-hl {
+  color: var(--red);
+  font-style: normal;
+}
+.wv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 4px 28px 0;
+  border: 0;
+  border-radius: 9px;
+  background: var(--red);
+  color: #fff !important;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.wv-btn:hover {
+  background: #8a1720;
+}
+.wv-btn:active {
+  transform: scale(0.97);
+}
+.wv-btn.light {
+  background: #efe8da;
+  color: var(--coal) !important;
+}
+.wv-btn.light:hover {
+  background: #e4d9c3;
+}
+.wv-link {
+  display: inline-block;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+.wv-link:hover {
+  color: var(--red);
+}
+.wv-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: 26px;
+}
+.wv-text {
+  max-width: 440px;
+  margin-top: 18px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+.wv-cover {
+  object-fit: cover;
+}
+.wv-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wv-keys button {
+  min-height: 48px;
+  padding: 4px 18px 0;
+  border: 2px solid var(--coal);
+  border-radius: 9px;
+  background: #ffffffb8;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.wv-keys button:hover {
+  background: #fff;
+}
+.wv-keys button[aria-pressed='true'] {
+  background: var(--coal);
+  color: var(--gold);
+}
+.wv-keys.small button {
+  min-height: 42px;
+  padding: 3px 14px 0;
+  border-width: 1.5px;
+  font-size: 16px;
+}
+
+/* ---- header ---- */
+.wv-hd {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--top);
+  padding: 0 var(--pad);
+  background: var(--coal);
+  color: #fff;
+}
+.wv-hd nav {
+  margin-left: auto;
+}
+.wv-hd nav ul {
+  display: flex;
+  gap: clamp(14px, 1.9vw, 34px);
+}
+.wv-hd nav a {
+  display: block;
+  padding: 12px 0 8px;
+  font-size: 16.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wv-hd nav a:hover {
+  color: var(--gold);
+}
+.wv-hd :focus-visible,
+.wv-ft :focus-visible {
+  outline-color: var(--gold);
+}
+.wv-hd-r {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.wv-hd .wv-btn {
+  min-height: 46px;
+  padding: 4px 20px 0;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.wv-burger,
+.wv-only-s {
+  display: none;
+}
+
+/* ---- places over the town ---- */
+.wv-s {
+  position: relative;
+  min-height: 190vh;
+  padding: 0 var(--pad);
+  pointer-events: none;
+}
+.wv-s .wv-in > * {
+  pointer-events: auto;
+}
+.wv-in {
+  position: sticky;
+  top: var(--top);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 38vw;
+  max-width: 660px;
+  min-height: calc(100vh - var(--top));
+  padding: 24px 0;
+}
+.wv-hero {
+  min-height: 150vh;
+  margin-top: 0;
+}
+.wv-visit {
+  min-height: calc(100vh - var(--top));
+}
+.wv-find {
+  margin-top: 26px;
+}
+.wv-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 26px;
+}
+.wv-count {
+  width: 100%;
+  margin: 20px 0 12px !important;
+  font-size: 22px;
+  font-weight: 700;
+}
+.wv-count b {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 6px 10px 0;
+  border-radius: 7px;
+  background: var(--gold);
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* the numbers of the town */
+.wv-facts dl {
+  display: grid;
+  gap: clamp(10px, 1.9vh, 22px);
+}
+.wv-facts dl > div {
+  display: flex;
+  flex-direction: column;
+}
+.wv-facts dd {
+  font-size: clamp(38px, 4.6vw, 78px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+[data-locale='bn'] .wv-facts dd {
+  letter-spacing: 0;
+}
+.wv-facts dl > div:first-child dd {
+  color: var(--red);
+}
+.wv-facts dt {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* under the road: the words stand in the earth */
+.wv-under {
+  color: #f6efe0;
+}
+.wv-under .wv-in {
+  width: auto;
+  max-width: none;
+  justify-content: flex-end;
+  padding-bottom: clamp(26px, 5vh, 54px);
+}
+.wv.still .wv-under {
+  background: var(--coal);
+}
+.wv .wv-under .wv-hl {
+  color: var(--gold);
+}
+.wv-under ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px clamp(20px, 3vw, 56px);
+  width: 100%;
+  margin-top: clamp(16px, 2.6vh, 30px);
+}
+.wv-under h3 {
+  margin-bottom: 4px;
+  color: var(--gold);
+  font-size: 22px;
+}
+
+/* the phases */
+.wv-phase .wv-in p {
+  max-width: 420px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.wv-phase h2 {
+  margin-bottom: 14px;
+  font-size: clamp(44px, 5.4vw, 96px);
+}
+[data-locale='bn'] .wv .wv-phase h2 {
+  font-size: clamp(42px, 5vw, 86px);
+}
+.wv .wv-phase .wv-price {
+  margin-top: 14px;
+  color: var(--red);
+  font-size: clamp(26px, 2.3vw, 38px);
+  font-weight: 800;
+}
+
+/* one plot */
+.wv-one {
+  min-height: 160vh;
+}
+.wv-plan-t .wv-keys {
+  margin-top: 22px;
+}
+.wv-what {
+  margin-top: 12px !important;
+  font-weight: 700;
+}
+.wv-panel {
+  width: 100%;
+  max-width: 470px;
+  margin-top: 20px;
+}
+.wv-month {
+  font-size: 20px;
+  font-weight: 700;
+}
+.wv-month b {
+  color: var(--red);
+  font-size: clamp(40px, 3.9vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.wv-panel dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 34px;
+  margin: 18px 0 20px;
+}
+.wv-panel dt {
+  font-size: 16px;
+}
+.wv-panel dd {
+  font-size: 22px;
+  font-weight: 800;
+}
+.wv-small {
+  margin-top: 12px !important;
+  font-size: 15px;
+}
+
+/* ---- words that hang in the town ---- */
+.wv-pins {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wv-pin,
+.wv-feet,
+.wv-tag3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+  white-space: nowrap;
+}
+.wv-pins .on {
+  opacity: 1;
+}
+.wv-pin span {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  padding: 7px 14px 3px;
+  border-radius: 7px;
+  background: var(--coal);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+.wv-pin::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  height: 24px;
+  background: var(--coal);
+}
+.wv-feet {
+  font-size: 0;
+}
+.wv-feet.on {
+  padding: 4px 10px 0;
+  border-radius: 6px;
+  background: var(--gold);
+  font-size: 17px;
+  font-weight: 800;
+  translate: -50% -50%;
+}
+.wv-tag3 {
+  padding: 10px 16px 6px !important;
+  border-radius: 8px;
+  background: var(--coal);
+  color: #fff;
+  font-size: 17px;
+  transition: opacity 0.15s;
+  translate: -50% calc(-100% - 18px);
+}
+.wv-tag3 b {
+  font-size: 22px;
+}
+.wv-tag3.available {
+  background: var(--red);
+}
+
+/* ---- the chosen plot ---- */
+.wv-card {
+  position: fixed;
+  top: calc(var(--top) + 22px);
+  right: var(--pad);
+  z-index: 40;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100vh - var(--top) - 44px);
+  overflow: auto;
+  padding: 26px 28px 20px;
+  border-radius: 14px;
+  background: #fffdf8;
+  box-shadow: 0 24px 60px #1f1d1a4d;
+  font-weight: 600;
+  animation: wv-in 0.5s 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+@keyframes wv-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+.wv-no {
+  font-size: 62px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.wv .wv-card .wv-price {
+  margin-top: 8px;
+  color: var(--red);
+  font-size: 30px;
+  font-weight: 800;
+}
+.wv-card dl {
+  margin: 12px 0 18px;
+}
+.wv-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0 5px;
+  border-top: 1px solid #e6dcc7;
+  font-size: 16.5px;
+}
+.wv-card dd {
+  font-weight: 800;
+  text-align: right;
+}
+.wv-card-b {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.wv-card .wv-btn {
+  min-height: 52px;
+  padding: 4px 10px 0;
+  font-size: 17px;
+}
+.wv-card .wv-link {
+  margin-top: 8px;
+  font-size: 16.5px;
+}
+.wv-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: #efe8da;
+  cursor: pointer;
+}
+.wv-x svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+/* while a plot is open the words step aside */
+.wv-in {
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+.wv.chosen .wv-in {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* ---- the tour ---- */
+.wv-look {
+  position: relative;
+  z-index: 6;
+  background: var(--coal);
+  color: #fff;
+}
+.wv-tour {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(92vh, 60vw);
+  overflow: hidden;
+}
+.wv-tour iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.wv-tour::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #1f1d1a 0%, #1f1d1abf 34%, #1f1d1a00 72%);
+  pointer-events: none;
+}
+.wv-tour:has(iframe)::after {
+  display: none;
+}
+.wv-tour img {
+  animation: wv-slow 24s ease-in-out infinite alternate;
+}
+@keyframes wv-slow {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12) translate(-1.6%, 1.4%);
+  }
+}
+.wv-tour-t {
+  position: relative;
+  z-index: 2;
+  padding: 60px var(--pad) 40px;
+}
+.wv-tour-t p {
+  max-width: 560px;
+  margin: 16px 0 24px;
+  font-size: 19px;
+}
+.wv .wv-look .wv-hl {
+  color: var(--gold);
+}
+.wv-look blockquote {
+  padding: 34px var(--pad) clamp(60px, 8vw, 110px);
+}
+.wv-look blockquote p {
+  max-width: 24em;
+  color: var(--gold);
+  font-size: clamp(25px, 2.5vw, 42px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.wv-look cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+}
+
+.wv-plain {
+  position: relative;
+  z-index: 6;
+  background: #fff;
+}
+/* ---- footer ---- */
+.wv-ft {
+  position: relative;
+  z-index: 6;
+  padding: clamp(52px, 6vw, 90px) var(--pad) 26px;
+  background: var(--coal);
+  color: #f4efe4;
+  font-size: 16.5px;
+}
+.wv-ft-t {
+  display: grid;
+  grid-template-columns: 1.7fr repeat(3, auto) 1.3fr;
+  gap: 34px clamp(24px, 3.4vw, 66px);
+}
+.wv-ft-t > div p {
+  max-width: 330px;
+  margin-top: 16px;
+}
+.wv-ft-t :is(nav, address) > p {
+  margin-bottom: 6px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.wv-ft a {
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration: none;
+}
+.wv-ft a:hover {
+  text-decoration: underline;
+}
+.wv-ft address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-style: normal;
+}
+.wv-ft address span {
+  white-space: pre-line;
+}
+.wv-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 26px;
+  margin-top: 46px;
+  font-size: 15px;
+}
+.wv-bar p {
+  margin-right: auto;
+}
+
+@media (max-width: 1280px) {
+  .wv-hd nav {
+    position: absolute;
+    inset: var(--top) 0 auto;
+    padding: 12px var(--pad) 28px;
+    background: var(--coal);
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.2s;
+  }
+  .wv-hd.open nav {
+    visibility: visible;
+    opacity: 1;
+  }
+  .wv-hd nav ul {
+    display: block;
+  }
+  .wv-hd nav a {
+    font-size: 22px;
+  }
+  .wv-hd-r {
+    margin-left: auto;
+  }
+  .wv-only-s {
+    display: block;
+  }
+  .wv-burger {
+    display: block;
+    min-width: 78px;
+    min-height: 46px;
+    padding: 4px 12px 0;
+    border: 2px solid #7a746a;
+    border-radius: 9px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .wv-ft-t {
+    grid-template-columns: repeat(3, auto);
+  }
+  .wv-ft-t > div {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-height: 800px) and (min-width: 900px) {
+  .wv h1 {
+    font-size: clamp(44px, 5vw, 84px);
+  }
+  .wv h2 {
+    font-size: clamp(34px, 3.7vw, 56px);
+  }
+  .wv-text {
+    margin-top: 12px;
+    font-size: 18px;
+  }
+  .wv-facts dd {
+    font-size: clamp(36px, 4vw, 56px);
+  }
+  .wv-under li {
+    font-size: 16.5px;
+  }
+  .wv-plan-t .wv-keys,
+  .wv-panel {
+    margin-top: 14px;
+  }
+  .wv-panel dl {
+    margin: 12px 0 14px;
+  }
+}
+@media (max-width: 899px) {
+  .wv {
+    --top: 66px;
+    font-size: 17px;
+  }
+  .wv-world {
+    bottom: auto;
+    height: 100vh;
+    height: 100lvh;
+  }
+  .wv.still .wv-world {
+    background: linear-gradient(#fff 36%, #ffffffd9 48%, #fff0 66%), url('/brand/town-from-the-sky.jpg') 70% bottom / auto 62% no-repeat #dfe8ef;
+  }
+  .wv-hd {
+    gap: 10px;
+    padding: 0 14px 0 16px;
+  }
+  .wv-logo svg {
+    width: auto;
+    height: 40px;
+  }
+  .wv-hd-r {
+    gap: 8px;
+  }
+  .wv-hd-r > .wv-btn {
+    display: none;
+  }
+  .wv-in {
+    justify-content: flex-start;
+    width: auto;
+    max-width: 640px;
+    min-height: calc(100svh - var(--top));
+    padding: 26px 0 20px;
+  }
+  .wv h1 {
+    font-size: clamp(42px, 13vw, 76px);
+  }
+  [data-locale='bn'] .wv h1 {
+    font-size: clamp(36px, 11vw, 66px);
+  }
+  .wv-text {
+    margin-top: 10px;
+    font-size: 17px;
+    line-height: 1.38;
+  }
+  .wv-find {
+    margin-top: 14px;
+  }
+  .wv-keys {
+    gap: 6px;
+  }
+  .wv-keys button {
+    min-height: 44px;
+    padding: 3px 11px 0;
+    font-size: 16px;
+  }
+  .wv-go {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    margin-top: 12px;
+    gap: 12px;
+  }
+  .wv-go .wv-link {
+    display: none;
+  }
+  .wv-go .wv-btn {
+    flex-shrink: 0;
+    min-height: 50px;
+    padding: 4px 16px 0;
+    font-size: 17px;
+  }
+  .wv-count {
+    width: auto;
+    margin: 0 !important;
+    font-size: 16.5px;
+    line-height: 1.2;
+  }
+  .wv-count b {
+    font-size: 24px;
+  }
+  .wv-facts dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 18px;
+    width: 100%;
+  }
+  .wv-facts dl > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .wv-facts dl > div:first-child dd {
+    font-size: clamp(58px, 17vw, 100px);
+  }
+  .wv-facts dt {
+    font-size: 16.5px;
+    line-height: 1.25;
+  }
+  .wv-under .wv-in {
+    justify-content: flex-end;
+    padding-bottom: 22px;
+  }
+  .wv .wv-under h2 {
+    font-size: clamp(30px, 8.6vw, 52px);
+  }
+  .wv-under ul {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .wv-under li {
+    font-size: 15.5px;
+    line-height: 1.36;
+  }
+  .wv-under h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .wv-phase h2 {
+    margin-bottom: 6px;
+  }
+  .wv-phase .wv-in p {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .wv .wv-phase .wv-price {
+    margin-top: 6px;
+  }
+  .wv-row {
+    margin-top: 14px;
+  }
+  /* one plot: choose on top, look at it, then the money */
+  .wv-one {
+    min-height: 0;
+    padding-bottom: 60px;
+  }
+  .wv-one .wv-in {
+    position: relative;
+    top: 0;
+  }
+  .wv-plan-t {
+    min-height: calc(100svh - var(--top) - 40px);
+  }
+  .wv-plan-t .wv-keys {
+    margin-top: 12px;
+  }
+  .wv-panel {
+    max-width: none;
+    margin-top: 20px;
+    padding: 20px 20px 18px;
+    border-radius: 14px;
+    background: #fffdf8;
+  }
+  .wv-panel dl {
+    gap: 6px 24px;
+  }
+  .wv-pin span {
+    font-size: 15px;
+  }
+  .wv-visit .wv-in {
+    justify-content: flex-start;
+  }
+  .wv-card {
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+    max-height: 62svh;
+    padding: 16px 18px 10px;
+  }
+  .wv-no {
+    font-size: 44px;
+  }
+  .wv .wv-card .wv-price {
+    position: absolute;
+    top: 22px;
+    right: 72px;
+    margin: 0;
+    font-size: 23px;
+  }
+  .wv-card dl {
+    margin: 8px 0 12px;
+  }
+  .wv-card dl > div {
+    padding: 4px 0 2px;
+    font-size: 15.5px;
+  }
+  .wv-tour {
+    min-height: 82svh;
+  }
+  .wv-ft-t {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wv *,
+  .wv *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

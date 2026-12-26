@@ -22,7 +22,7 @@ import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 
 import '@/app/(frontend)/globals.css'
-import '@/app/(frontend)/home-drive.css' // Western Valley: home design "The drive west"
+import '@/app/(frontend)/home-town.css' // Western Valley: home design "The living master plan"
 
 // Western Valley fonts (owner's Option 3): Marcellus headings, Manrope text,
 // Zilla Slab for the logo words (like the sign).

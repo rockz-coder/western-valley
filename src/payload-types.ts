@@ -259,7 +259,7 @@ export interface Page {
   /**
    * Only for home pages. The sections, texts, photos and prices stay the same; this changes how they look.
    */
-  homeDesign?: ('standard' | 'drive') | null;
+  homeDesign?: ('standard' | 'town') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */

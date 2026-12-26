@@ -322,12 +322,14 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 ## Projects menu
 - The "Projects" dropdown in the header lists the published projects automatically (`src/Header/menuProjects.ts`, newest 12). Cards typed in Admin → Header → Projects dropdown replace the automatic list. The cache tag `header-projects` is cleared when a project is saved.
 
-## Second home page: "The drive west"
-- New page **Home 2** (`/home-2`) with its own design. Scrolling drives the free car from Gabtoli over the highway and through the gate to the three phases (3D, `world.js`, three.js r128 from CDN with checksum). `STOPS` = places on the road, `VIEWS` = camera; a section with `data-stop` is a stop. Then a street of plots with the payment as a road. Fonts Overpass (road signs) + Baloo Da 2 (Bangla). Works at /home-2 and /bn/home-2.
-- Admin: **Pages → Home 2** (texts, photos), sidebar **Home page design** (Standard page / The drive west).
-- Put it in a database: `npm run dev` once (adds the new field), then `npm run home:drive` (draft) or `npm run home:drive -- --publish`. It copies the sections of the Home page; run again = nothing changes.
-- The first home page and all other pages are unchanged. Not on the live site yet: waits for the owner's review.
+## Second home page: "The living master plan"
 
+- `/home-2` and `/bn/home-2`: the town in 3D with every real plot. Gold plots are free. Choose a size, click a plot (or "Fly to a free plot"): the camera flies down and a card shows size, price, first payment and monthly payment.
+- Plot status, sizes and prices come from the plot builder of the projects. Change a plot to Sold in the admin and a house stands on it.
+- Admin: **Pages → Home 2** (texts, photos), sidebar **Home page design** (Standard page / The living master plan).
+- Put it in a database: `npm run dev` once (adds the new field), then `npm run home:town` (draft) or `npm run home:town -- --publish`. It copies the sections of the Home page; run again = nothing changes.
+- The first concept "The drive west" was not liked and is removed (git tag `home-drive-v1`).
+- Tested: 360 to 1920 px, English and Bangla, keyboard, touch, no 3D + reduced motion, about 56 frames a second.
 ## Not built yet (plan the next steps)
 - **Front end**: header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).

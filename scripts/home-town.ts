@@ -1,9 +1,9 @@
 /**
- * Western Valley: the page "Home 2" (/home-2 and /bn/home-2) with the home design "The drive west".
+ * Western Valley: the page "Home 2" (/home-2 and /bn/home-2) with the home design "The living master plan".
  * It copies the sections, texts and photos of the Home page, so nothing has to be typed again.
  *
- *   npm run home:drive                 save the page as a DRAFT
- *   npm run home:drive -- --publish    publish it
+ *   npm run home:town                 save the page as a DRAFT
+ *   npm run home:town -- --publish    publish it
  *
  * The Home page and all other pages are not changed. Run again: a page that is there is left alone.
  */
@@ -15,7 +15,7 @@ import type { Page } from '@/payload-types'
 const publish = process.argv.includes('--publish')
 const context = { disableRevalidate: true }
 
-/** The drive: Gabtoli, the highway, the gate, the three phases, then size and price, tour, visit. */
+/** From the sky: the town, the plan, the pipes under the road, the phases, one plot, tour, the gate. */
 const ORDER = [
   'geHomeHero',
   'geStats',
@@ -30,22 +30,28 @@ type Texts = Record<string, { heading?: string; text?: string }>
 const TEXTS: Record<'en' | 'bn', Texts> = {
   en: {
     geHomeHero: {
-      heading: 'Go west.\n*Your land is there.*',
-      text: 'A planned town of 350 bigha at Hemayetpur, Savar. Scroll and the car takes you there.',
+      heading: 'See the town.\n*Pick your plot.*',
+      text: 'Residential land at Hemayetpur, Savar. The gold plots are free now: touch one and fly down to it.',
+    },
+    geSteps: {
+      heading: 'Look under *your plot.*',
     },
     geFlatSizes: {
-      heading: 'Pick a plot\n*on this street.*',
-      text: 'All plots are drawn to the same scale. Choose one and see what you pay, from booking to registry.',
+      heading: 'This is\n*your plot.*',
+      text: 'House, car and people are in real scale. Choose a size and see what you pay every month.',
     },
   },
   bn: {
     geHomeHero: {
-      heading: 'পশ্চিমে চলুন।\n*আপনার জমি সেখানেই।*',
-      text: 'হেমায়েতপুর, সাভারে ৩৫০ বিঘার পরিকল্পিত শহর। স্ক্রল করুন, গাড়ি আপনাকে নিয়ে যাবে।',
+      heading: 'শহরটি দেখুন।\n*প্লট বেছে নিন।*',
+      text: 'হেমায়েতপুর, সাভারে আবাসিক জমি। সোনালি প্লটগুলো এখন খালি: একটিতে চাপ দিন, সোজা সেখানে নেমে যান।',
+    },
+    geSteps: {
+      heading: 'দেখুন প্লটের *নিচে কী আছে।*',
     },
     geFlatSizes: {
-      heading: 'এই রাস্তা থেকে\n*একটি প্লট বেছে নিন।*',
-      text: 'সব প্লট একই স্কেলে আঁকা। একটি বেছে নিন, দেখুন বুকিং থেকে রেজিস্ট্রি পর্যন্ত কত দেবেন।',
+      heading: 'এটাই\n*আপনার প্লট।*',
+      text: 'বাড়ি, গাড়ি আর মানুষ আসল মাপে। মাপ বেছে নিন, দেখুন প্রতি মাসে কত দেবেন।',
     },
   },
 }
@@ -101,7 +107,7 @@ const run = async () => {
       title: 'Home 2',
       slug: 'home-2',
       hero: { type: 'none' },
-      homeDesign: 'drive',
+      homeDesign: 'town',
       layout: inOrder(home, TEXTS.en),
       meta: {
         title: 'Dhaka Western Valley: plots at Hemayetpur, Savar',
