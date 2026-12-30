@@ -16,6 +16,7 @@ export const Footer: GlobalConfig = {
       tabs: [
         {
           label: 'Newsletter',
+          admin: { condition: () => false }, // Pushpodhara: not in the new footer
           fields: [
             {
               name: 'newsletter',
@@ -44,8 +45,7 @@ export const Footer: GlobalConfig = {
                   type: 'textarea',
                   label: 'Heading',
                   localized: true,
-                  defaultValue:
-                    'Site photos, launch prices and registry news, once a month.',
+                  defaultValue: 'Site photos, launch prices and registry news, once a month.',
                 },
                 {
                   type: 'row',
@@ -88,12 +88,6 @@ export const Footer: GlobalConfig = {
               type: 'array',
               label: 'Social links',
               maxRows: 6,
-              defaultValue: [
-                { platform: 'facebook', url: 'https://facebook.com' },
-                { platform: 'instagram', url: 'https://instagram.com' },
-                { platform: 'youtube', url: 'https://youtube.com' },
-                { platform: 'linkedin', url: 'https://linkedin.com' },
-              ],
               fields: [
                 {
                   type: 'row',
@@ -127,44 +121,6 @@ export const Footer: GlobalConfig = {
               label: 'Link columns',
               maxRows: 3,
               admin: { initCollapsed: true },
-              // Pushpodhara: land projects + buyers (no Services / News / Careers)
-              defaultValue: [
-                {
-                  title: 'Land projects',
-                  links: [
-                    { link: { type: 'custom', url: '/projects/north-valley', label: 'North Valley' } },
-                    { link: { type: 'custom', url: '/projects/lakeside', label: 'Lakeside' } },
-                    { link: { type: 'custom', url: '/projects/hillview', label: 'Hillview' } },
-                    {
-                      link: { type: 'custom', url: '/projects', label: 'All projects →' },
-                      highlight: true,
-                    },
-                  ],
-                },
-                {
-                  title: 'Buyers',
-                  links: [
-                    {
-                      link: {
-                        type: 'custom',
-                        url: '/installment-calculator',
-                        label: 'Installment calculator',
-                      },
-                    },
-                    { link: { type: 'custom', url: '/buyers-guide', label: 'Buyer’s guide' } },
-                    { link: { type: 'custom', url: '/after-sales', label: 'After-sales service' } },
-                    { link: { type: 'custom', url: '/book-a-visit', label: 'Book a site visit' } },
-                  ],
-                },
-                {
-                  title: 'Company',
-                  links: [
-                    { link: { type: 'custom', url: '/about', label: 'About us' } },
-                    { link: { type: 'custom', url: '/plot-owner-stories', label: 'Plot owner stories' } },
-                    { link: { type: 'custom', url: '/contact', label: 'Contact' } },
-                  ],
-                },
-              ],
               fields: [
                 {
                   name: 'title',
@@ -212,7 +168,6 @@ export const Footer: GlobalConfig = {
                   type: 'textarea',
                   label: 'Address',
                   localized: true,
-                  defaultValue: 'House 12, Road 7, Sector 4\nUttara, Dhaka 1230',
                 },
                 {
                   type: 'row',
@@ -221,7 +176,6 @@ export const Footer: GlobalConfig = {
                       name: 'phone',
                       type: 'text',
                       label: 'Phone',
-                      defaultValue: '+880 1700-000000',
                       admin: { width: '50%' },
                     },
                     {
@@ -238,7 +192,6 @@ export const Footer: GlobalConfig = {
                   type: 'text',
                   label: 'Opening hours',
                   localized: true,
-                  defaultValue: 'Sat–Thu, 10:00 am – 7:00 pm',
                 },
               ],
             },
@@ -252,7 +205,8 @@ export const Footer: GlobalConfig = {
               type: 'text',
               label: 'Copyright text',
               localized: true,
-              defaultValue: '© 2026 Dhaka Western Valley. Prices and availability subject to change.',
+              defaultValue:
+                '© 2026 Dhaka Western Valley. Prices and availability subject to change.',
             },
             {
               name: 'wordmark',

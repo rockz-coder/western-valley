@@ -990,5 +990,5 @@ export const goldeneyePageBlocks: Block[] = [
   GeCtaBandBlock,
   GeTextBlock,
   ...goldeneyeHomeBlocks,
-  ...stoneBlocks, // Western Valley: home design "Carved in stone"
+  ...stoneBlocks, // Western Valley: the sections of the website
 ]

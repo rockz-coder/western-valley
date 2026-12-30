@@ -157,10 +157,7 @@ export const Prices: React.FC<{
           <p>{t('The whole plot', 'পুরো প্লটের দাম')}</p>
           <strong>{lakh(total, locale)}</strong>
           <span>
-            {t(
-              `${katha} katha × ${lakh(each, 'en')}`,
-              `${n(katha)} কাঠা × ${lakh(each, 'bn')}`,
-            )}
+            {t(`${katha} katha × ${lakh(each, 'en')}`, `${n(katha)} কাঠা × ${lakh(each, 'bn')}`)}
           </span>
         </div>
         <div className="st-two">

@@ -123,7 +123,8 @@ export const Scene: React.FC<{ children?: React.ReactNode; places: string[] }> =
       }
       for (const { el, at, view } of pins) {
         const p = !close && Math.abs(v - view) < 0.3 ? world.screen(...at) : null
-        const ok = !!p && p[0] > 20 && p[0] < window.innerWidth - 150 && p[1] > 110 && p[1] < height - 150
+        const ok =
+          !!p && p[0] > 20 && p[0] < window.innerWidth - 150 && p[1] > 110 && p[1] < height - 150
         el.classList.toggle('on', ok)
         if (ok && p) el.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`
       }
@@ -141,7 +142,10 @@ export const Scene: React.FC<{ children?: React.ReactNode; places: string[] }> =
     const resized = () => {
       measure()
       // phones change the height while scrolling; only a new width needs a new picture
-      if (window.innerWidth !== width || Math.abs((canvas?.clientHeight || height) - height) > 160) {
+      if (
+        window.innerWidth !== width ||
+        Math.abs((canvas?.clientHeight || height) - height) > 160
+      ) {
         width = window.innerWidth
         world?.size()
       }
@@ -188,7 +192,10 @@ export const Scene: React.FC<{ children?: React.ReactNode; places: string[] }> =
           const [dx, dy] = [e.clientX - drag.x, e.clientY - drag.y]
           drag.moved += Math.abs(dx) + Math.abs(dy)
           if (drag.moved > 6) {
-            world?.turn((dx / window.innerWidth) * -130, e.pointerType === 'mouse' ? (dy / window.innerHeight) * 70 : 0)
+            world?.turn(
+              (dx / window.innerWidth) * -130,
+              e.pointerType === 'mouse' ? (dy / window.innerHeight) * 70 : 0,
+            )
             root.classList.add('turned', 'drag')
             showTip(null)
           }
@@ -197,7 +204,11 @@ export const Scene: React.FC<{ children?: React.ReactNode; places: string[] }> =
         }
         if (e.pointerType !== 'mouse') return
         const on = !drag && inTown(e) && root.contains(e.target as Node)
-        world?.pointer((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1, on)
+        world?.pointer(
+          (e.clientX / window.innerWidth) * 2 - 1,
+          (e.clientY / window.innerHeight) * 2 - 1,
+          on,
+        )
         if (drag || e.timeStamp - last < 40) return
         last = e.timeStamp
         showTip(on && free() ? e : null)
@@ -219,21 +230,30 @@ export const Scene: React.FC<{ children?: React.ReactNode; places: string[] }> =
       { signal },
     )
     for (const n of ['pointercancel', 'blur'])
-      window.addEventListener(n, () => {
-        drag = null
-        root.classList.remove('drag')
-      }, { signal })
+      window.addEventListener(
+        n,
+        () => {
+          drag = null
+          root.classList.remove('drag')
+        },
+        { signal },
+      )
     let from = window.scrollY
-    window.addEventListener('scroll', () => {
-      setTip(0)
-      if (Math.abs(window.scrollY - from) < height * 0.3) return
-      from = window.scrollY
-      world?.home()
-    }, { signal, passive: true })
+    window.addEventListener(
+      'scroll',
+      () => {
+        setTip(0)
+        if (Math.abs(window.scrollY - from) < height * 0.3) return
+        from = window.scrollY
+        world?.home()
+      },
+      { signal, passive: true },
+    )
 
     const show = () => {
       // when the page is scrolled a little, go back up, so the chosen plots are really seen
-      if (window.scrollY > height * 0.06) root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+      if (window.scrollY > height * 0.06)
+        root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
     }
     const offs = [
       onChoice((c) => {
@@ -336,7 +356,9 @@ export const Scene: React.FC<{ children?: React.ReactNode; places: string[] }> =
       </div>
       <div className="st-tools">
         <button
-          aria-label={evening ? t('Show the day', 'দিনের আলো') : t('Show the evening', 'সন্ধ্যার আলো')}
+          aria-label={
+            evening ? t('Show the day', 'দিনের আলো') : t('Show the evening', 'সন্ধ্যার আলো')
+          }
           aria-pressed={evening}
           className="st-sun"
           onClick={() => runTool(evening ? 'day' : 'evening')}
@@ -349,7 +371,11 @@ export const Scene: React.FC<{ children?: React.ReactNode; places: string[] }> =
           <button aria-label={t('Closer', 'কাছে')} onClick={() => runTool('in')} type="button">
             +
           </button>
-          <button aria-label={t('Further away', 'দূরে')} onClick={() => runTool('out')} type="button">
+          <button
+            aria-label={t('Further away', 'দূরে')}
+            onClick={() => runTool('out')}
+            type="button"
+          >
             −
           </button>
         </div>
@@ -360,7 +386,10 @@ export const Scene: React.FC<{ children?: React.ReactNode; places: string[] }> =
         )}
       </div>
       {places.length > 0 && (
-        <ol aria-label={t('Places in the town', 'শহরের জায়গাগুলো')} className={`st-rail${at ? ' on' : ''}`}>
+        <ol
+          aria-label={t('Places in the town', 'শহরের জায়গাগুলো')}
+          className={`st-rail${at ? ' on' : ''}`}
+        >
           {places.map((p, i) => (
             <li key={p}>
               <button

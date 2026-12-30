@@ -3,6 +3,9 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 
+import { deployKey } from '@/utilities/deployKey'
+import { bothLanguages } from '@/i18n/sitemap'
+
 const getPostsSitemap = unstable_cache(
   async () => {
     const payload = await getPayload({ config })
@@ -31,18 +34,14 @@ const getPostsSitemap = unstable_cache(
 
     const dateFallback = new Date().toISOString()
 
-    const sitemap = results.docs
-      ? results.docs
-          .filter((post) => Boolean(post?.slug))
-          .map((post) => ({
-            loc: `${SITE_URL}/posts/${post?.slug}`,
-            lastmod: post.updatedAt || dateFallback,
-          }))
-      : []
-
-    return sitemap
+    // Pushpodhara: every address in English and Bangla
+    return results.docs
+      .filter((post) => Boolean(post?.slug))
+      .flatMap((post) =>
+        bothLanguages(SITE_URL, `/blog/${post.slug}`, post.updatedAt || dateFallback),
+      )
   },
-  ['posts-sitemap'],
+  [deployKey, 'posts-sitemap'],
   {
     tags: ['posts-sitemap'],
   },

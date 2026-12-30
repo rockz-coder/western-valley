@@ -348,3 +348,16 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - Admin: **Pages → Home 3** (all texts, prices, photos, films, times, offices), sidebar **Home page design**. Messages: **Form Submissions** (form "Visit the land (home page)").
 - Put it in a database: the new tables first (`npm run dev` once), then `npm run home:stone` (draft) or `npm run home:stone -- --publish`. Again with new texts: `-- --refresh --publish`.
 - First version ("Carved in stone"): git tag `home-stone-v1`.
+
+## Complete website in the new design (30 Dec 2026)
+- The Home page was approved. All pages are built in the same design, in English and Bangla: The town, Master plan (plan finder), Plots and prices, Location, The site today, How to buy, About us, Questions, Careers, Contact, Privacy, Terms, and four guides at `/blog`.
+- New header with panels, new footer, new "page not found", share picture, sitemaps in both languages, redirects from the old addresses.
+- Admin: see `docs/ADMIN-GUIDE.md`. Content script `npm run website`, removal of the first demo `npm run website:clean`.
+- The first demo (12 invented projects, old pages, stock pictures) is removed. Old code is in git (tag `home-stone-v2` and before).
+- **Questions for the client**
+  1. Is the price list of July 2026 still valid?
+  2. The company says about 19,000 plots, the drawing has about 10,300. Which number is right?
+  3. Is there an approval of the project (not only of the company) by RAJUK? A copy could be shown under "How to buy".
+  4. The RAJUK letter about the bridge says that land at the western approach is marked as water, farmland and flood-flow area. How is the project land marked in the detailed area plan?
+  5. Are phone 01324 736 400, the e-mail address and the two offices right? Who gets the messages from the forms?
+  6. Facebook / YouTube addresses, WhatsApp number, newer photos from the site.

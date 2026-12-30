@@ -3,13 +3,11 @@ import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import {
   Anek_Bangla,
-  Baloo_Da_2,
   Funnel_Display,
   Funnel_Sans,
   Hind_Siliguri,
   Manrope,
   Marcellus,
-  Overpass,
   Zilla_Slab,
 } from 'next/font/google'
 import { draftMode } from 'next/headers'
@@ -25,8 +23,8 @@ import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 
 import '@/app/(frontend)/globals.css'
-import '@/app/(frontend)/home-town.css' // Western Valley: home design "The living master plan"
-import '@/app/(frontend)/home-stone.css' // Western Valley: home design "The town across the river"
+import '@/app/(frontend)/home-stone.css' // Western Valley: the design of the website
+import '@/app/(frontend)/pages-stone.css' // Western Valley: sections of the other pages
 
 // Western Valley fonts (owner's Option 3): Marcellus headings, Manrope text,
 // Zilla Slab for the logo words (like the sign).
@@ -35,36 +33,20 @@ const marcellus = Marcellus({
   weight: '400',
   variable: '--font-marcellus',
   display: 'swap',
-})
-// The home design "The drive west": Overpass is made after road-sign letters
-const overpass = Overpass({
-  subsets: ['latin'],
-  weight: 'variable',
-  variable: '--font-overpass',
-  display: 'swap',
   preload: false,
 })
-const baloo = Baloo_Da_2({
-  subsets: ['bengali'],
-  weight: 'variable',
-  variable: '--font-baloo',
-  display: 'swap',
-  preload: false,
-})
-// The home design "The town across the river"
+// The design of the website
 const funnel = Funnel_Display({
   subsets: ['latin'],
   weight: 'variable',
   variable: '--font-funnel',
   display: 'swap',
-  preload: false,
 })
 const funnelSans = Funnel_Sans({
   subsets: ['latin'],
   weight: 'variable',
   variable: '--font-funnel-sans',
   display: 'swap',
-  preload: false,
 })
 const anek = Anek_Bangla({
   subsets: ['bengali'],
@@ -90,6 +72,7 @@ const hind = Hind_Siliguri({
   weight: ['400', '600'],
   variable: '--font-hind',
   display: 'swap',
+  preload: false,
 })
 
 /**
@@ -115,8 +98,6 @@ export async function SiteDocument({
         zilla.variable,
         manrope.variable,
         hind.variable,
-        overpass.variable,
-        baloo.variable,
         funnel.variable,
         funnelSans.variable,
         anek.variable,
@@ -139,9 +120,11 @@ export async function SiteDocument({
               }}
             />
 
-            <Header locale={locale} />
-            {children}
-            <Footer locale={locale} />
+            <div className="st" lang={htmlLang(locale)}>
+              <Header locale={locale} />
+              {children}
+              <Footer locale={locale} />
+            </div>
           </Providers>
         </LocaleProvider>
       </body>

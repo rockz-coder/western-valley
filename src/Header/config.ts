@@ -15,12 +15,13 @@ export const Header: GlobalConfig = {
       type: 'tabs',
       tabs: [
         {
-          label: 'Top bar',
+          label: 'Phone', // Pushpodhara: was the top bar, the new header has none
           fields: [
             {
               name: 'topBar',
               type: 'group',
               label: false,
+              admin: { hidden: true }, // Pushpodhara: no top bar in the new header
               fields: [
                 {
                   name: 'enabled',
@@ -76,7 +77,7 @@ export const Header: GlobalConfig = {
               type: 'group',
               label: 'Contact',
               admin: {
-                description: 'Shown in the top bar and in the mobile menu.',
+                description: 'The phone number is shown in the header and in the phone menu.',
               },
               fields: [
                 {
@@ -86,7 +87,6 @@ export const Header: GlobalConfig = {
                       name: 'phone',
                       type: 'text',
                       label: 'Phone',
-                      defaultValue: '+880 1700-000000',
                       admin: { width: '33%' },
                     },
                     {
@@ -100,7 +100,6 @@ export const Header: GlobalConfig = {
                       name: 'whatsapp',
                       type: 'text',
                       label: 'WhatsApp number',
-                      defaultValue: '8801700000000',
                       admin: {
                         width: '33%',
                         description: 'Digits only, with country code (used for wa.me link).',
@@ -128,28 +127,58 @@ export const Header: GlobalConfig = {
                   type: 'checkbox',
                   label: 'Open the Projects dropdown (instead of going to the link)',
                   defaultValue: false,
+                  admin: { hidden: true }, // Western Valley: the panel below replaces it
                 },
-              ],
-              maxRows: 8,
-              // Goldeneye: starting menu from the design (edit freely in the admin).
-              defaultValue: [
-                { link: { type: 'custom', url: '/', label: 'Home' } },
+                // Western Valley: the panel that opens under a menu item
                 {
-                  link: { type: 'custom', url: '/projects', label: 'Land projects' },
-                  opensProjectsMenu: true,
+                  name: 'panelText',
+                  type: 'textarea',
+                  label: 'Text in the panel (optional)',
+                  localized: true,
+                  admin: { rows: 2 },
                 },
-                // Pushpodhara: land site menu (no Services / News / Careers)
-                { link: { type: 'custom', url: '/projects/north-valley#plots', label: 'Plot map' } },
                 {
-                  link: {
-                    type: 'custom',
-                    url: '/installment-calculator',
-                    label: 'Installment calculator',
+                  name: 'subItems',
+                  type: 'array',
+                  label: 'Links in the panel that opens',
+                  maxRows: 8,
+                  admin: {
+                    initCollapsed: true,
+                    description:
+                      'Empty = a plain menu item. Links with a picture are shown with the picture.',
                   },
+                  fields: [
+                    {
+                      type: 'row',
+                      fields: [
+                        {
+                          name: 'label',
+                          type: 'text',
+                          label: 'Name',
+                          localized: true,
+                          required: true,
+                          admin: { width: '50%' },
+                        },
+                        {
+                          name: 'url',
+                          type: 'text',
+                          label: 'Link',
+                          required: true,
+                          admin: { width: '50%', placeholder: '/about' },
+                        },
+                      ],
+                    },
+                    { name: 'text', type: 'text', label: 'Short text', localized: true },
+                    {
+                      name: 'image',
+                      type: 'upload',
+                      relationTo: 'media',
+                      label: 'Picture (optional)',
+                    },
+                  ],
                 },
-                { link: { type: 'custom', url: '/about', label: 'About' } },
-                { link: { type: 'custom', url: '/contact', label: 'Contact' } },
               ],
+              maxRows: 7,
               admin: {
                 initCollapsed: true,
                 components: {
@@ -160,13 +189,15 @@ export const Header: GlobalConfig = {
           ],
         },
         {
-          label: 'Projects dropdown',
+          label: 'Projects dropdown (not used)',
+          admin: { condition: () => false }, // Pushpodhara
           fields: [
             {
               name: 'projectsMenu',
               type: 'group',
               label: false,
               admin: {
+                hidden: true, // Pushpodhara: replaced by "Links in the panel that opens"
                 description:
                   'The panel that opens from the "Projects" menu item. It lists your published projects automatically.',
               },
@@ -282,7 +313,7 @@ export const Header: GlobalConfig = {
                       name: 'url',
                       type: 'text',
                       label: 'Button URL',
-                      defaultValue: '/book-a-visit',
+                      defaultValue: '/contact#visit',
                       admin: { width: '50%' },
                     },
                   ],

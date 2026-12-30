@@ -8,9 +8,7 @@ import React, { cache } from 'react'
 import { homeStatic } from '@/endpoints/seed/home-static'
 
 import PageClient from '@/app/(frontend)/[slug]/page.client'
-import { RenderBlocks } from '@/blocks/RenderBlocks'
-import { HomeTown } from '@/components/homeTown' // Western Valley: home design
-import { HomeStone } from '@/components/relief' // Western Valley: home design
+import { StonePage } from '@/components/relief' // Western Valley: the design of the website
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { RenderHero } from '@/heros/RenderHero'
 import type { Locale } from '@/i18n'
@@ -59,29 +57,23 @@ export async function CmsPage({ slug = 'home', locale }: { slug?: string; locale
   }
 
   const { hero, layout } = page
-  // Goldeneye: a page made only of our blocks gets the site look (cream background, no extra padding)
-  const goldeneyeOnly =
-    hero?.type === 'none' &&
-    layout.length > 0 &&
-    layout.every((b) => typeof b.blockType === 'string' && b.blockType.startsWith('ge'))
 
   return (
-    <article className={goldeneyeOnly ? 'bg-ge-paper font-body text-ge-ink' : 'pt-16 pb-24'}>
+    <article>
       <PageClient />
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />
 
       {draft && <LivePreviewListener />}
 
-      <RenderHero {...hero} />
-      {/* Western Valley: a home page can use the complete design "The living master plan" */}
-      {page.homeDesign === 'town' ? (
-        <HomeTown blocks={layout} locale={locale} />
-      ) : page.homeDesign === 'stone' ? (
-        <HomeStone blocks={layout} locale={locale} />
-      ) : (
-        <RenderBlocks blocks={layout} />
-      )}
+      {hero?.type && hero.type !== 'none' && <RenderHero {...hero} />}
+      {/* Western Valley: all pages have the design of the website */}
+      <StonePage
+        blocks={layout}
+        locale={locale}
+        slug={decodedSlug}
+        title={(locale === 'bn' && page.meta?.title) || page.title}
+      />
     </article>
   )
 }

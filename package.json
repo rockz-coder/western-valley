@@ -5,9 +5,6 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "home:town": "node --env-file=.env --import tsx scripts/home-town.ts",
-    "home:stone": "node --env-file=.env --import tsx scripts/home-stone.ts",
-    "home:switch": "node --env-file=.env --import tsx scripts/home-switch.ts",
     "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
     "postbuild": "next-sitemap --config next-sitemap.config.cjs",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
@@ -23,13 +20,10 @@
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
-    "seed": "node --env-file=.env --import tsx scripts/seed.ts",
-    "seed:remove": "node --env-file=.env --import tsx scripts/seed-remove.ts",
-    "seed:images": "node --env-file=.env --import tsx scripts/refresh-demo-images.ts",
-    "seed:bangla": "node --env-file=.env --import tsx scripts/seed-bangla.ts",
+    "website": "node --env-file=.env --import tsx scripts/website/index.ts",
+    "website:clean": "node --env-file=.env --import tsx scripts/website/clean.ts",
     "user:password": "node --env-file=.env --import tsx scripts/set-password.ts",
-    "media:to-blob": "node --env-file=.env --import tsx scripts/media-to-blob.ts",
-    "check:resolver": "tsx scripts/check-resolver.ts"
+    "media:to-blob": "node --env-file=.env --import tsx scripts/media-to-blob.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

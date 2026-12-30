@@ -4,6 +4,13 @@ import { revalidatePath, revalidateTag } from 'next/cache'
 
 import type { Page } from '../../../payload-types'
 
+/** Pushpodhara: English and Bangla. The prices of the Home page are on many pages: all of them. */
+const revalidateBoth = (path: string) => {
+  if (path === '/') return revalidatePath('/', 'layout')
+  revalidatePath(path)
+  revalidatePath(`/bn${path}`)
+}
+
 export const revalidatePage: CollectionAfterChangeHook<Page> = ({
   doc,
   previousDoc,
@@ -15,7 +22,7 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = ({
 
       payload.logger.info(`Revalidating page at path: ${path}`)
 
-      revalidatePath(path)
+      revalidateBoth(path)
       revalidateTag('pages-sitemap', 'max')
     }
 
@@ -25,7 +32,7 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = ({
 
       payload.logger.info(`Revalidating old page at path: ${oldPath}`)
 
-      revalidatePath(oldPath)
+      revalidateBoth(oldPath)
       revalidateTag('pages-sitemap', 'max')
     }
   }
@@ -35,7 +42,7 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = ({
 export const revalidateDelete: CollectionAfterDeleteHook<Page> = ({ doc, req: { context } }) => {
   if (!context.disableRevalidate) {
     const path = doc?.slug === 'home' ? '/' : `/${doc?.slug}`
-    revalidatePath(path)
+    revalidateBoth(path)
     revalidateTag('pages-sitemap', 'max')
   }
 

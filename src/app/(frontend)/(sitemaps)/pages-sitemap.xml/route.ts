@@ -3,6 +3,9 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 
+import { deployKey } from '@/utilities/deployKey'
+import { bothLanguages } from '@/i18n/sitemap'
+
 const getPagesSitemap = unstable_cache(
   async () => {
     const payload = await getPayload({ config })
@@ -31,31 +34,21 @@ const getPagesSitemap = unstable_cache(
 
     const dateFallback = new Date().toISOString()
 
-    const defaultSitemap = [
-      {
-        loc: `${SITE_URL}/search`,
-        lastmod: dateFallback,
-      },
-      {
-        loc: `${SITE_URL}/posts`,
-        lastmod: dateFallback,
-      },
+    // Pushpodhara: every address in English and Bangla
+    return [
+      ...bothLanguages(SITE_URL, '/blog', dateFallback),
+      ...results.docs
+        .filter((page) => Boolean(page?.slug))
+        .flatMap((page) =>
+          bothLanguages(
+            SITE_URL,
+            page.slug === 'home' ? '/' : `/${page.slug}`,
+            page.updatedAt || dateFallback,
+          ),
+        ),
     ]
-
-    const sitemap = results.docs
-      ? results.docs
-          .filter((page) => Boolean(page?.slug))
-          .map((page) => {
-            return {
-              loc: page?.slug === 'home' ? `${SITE_URL}/` : `${SITE_URL}/${page?.slug}`,
-              lastmod: page.updatedAt || dateFallback,
-            }
-          })
-      : []
-
-    return [...defaultSitemap, ...sitemap]
   },
-  ['pages-sitemap'],
+  [deployKey, 'pages-sitemap'],
   {
     tags: ['pages-sitemap'],
   },

@@ -1,6 +1,6 @@
 # Dhaka Western Valley — website
 
-Website + admin for Dhaka Western Valley (planned residential plots at Hemayetpur, Savar), Dhaka. The company sells **land only** (residential plots).
+Website + admin for Dhaka Western Valley (a planned town on the Turag in Savar, opposite Mirpur). The company sells **land only** (residential and commercial plots).
 Next.js 16 + Payload CMS 3 + PostgreSQL. Built on the Payload website template (template notes are further below).
 
 ## Install on a new computer
@@ -16,29 +16,24 @@ You need: **Node 24** (`24.22.3` or newer 24.x; or `22.23.5`+) and an **empty Po
    - `CRON_SECRET`, `PREVIEW_SECRET` — any random text
 4. **Start:** `npm run dev`. The first start creates all database tables (this can take a few minutes on a remote database).
 5. **Admin user:** open http://localhost:3000/admin and create the first admin user.
-6. **Demo content:** stop the server (Ctrl + C) and run `npm run seed`, then `npm run dev` again. Open http://localhost:3000.
+6. **Content:** stop the server (Ctrl + C) and run `npm run website -- --write`, then `npm run dev` again. Open http://localhost:3000.
 
-### Demo content
+### Content commands
 
 | Command | What it does |
 |---|---|
-| `npm run seed` | The Land template (with the 360° site tour), 3 / 5 / 10 katha plots, 3 detailed land projects + **9 generated land projects**, the pages (Home, About, Contact, Book a visit, Installment calculator, Buyer's guide, After-sales, Plot owner stories, Privacy, Terms) and the forms. Safe to run again. |
-| `npm run seed -- --properties=25` | Same, with 25 generated land projects (0–60). |
+| `npm run website` | Looks which pages, guides, pictures and forms are missing. Changes nothing. |
+| `npm run website -- --write` | Creates what is missing, in English and Bangla. Existing pages are left alone. |
+| `npm run website -- --write --replace=about` | Writes this page again. Changes made in the admin on this page are lost. |
+| `npm run website:clean` | Lists what is left of the first demo; with `-- --delete` it is removed (backup first). |
 | `npm run user:password` | Set (or reset) an admin user's password from the terminal. |
-| `npm run seed:remove -- --dry-run` | Shows what would be removed. Nothing is deleted. |
-| `npm run seed:remove` | Removes demo properties, templates, categories and gallery tags. Pages and images stay. |
-| `npm run seed:remove -- --all` | Also removes the demo pages and demo images. |
-
-- Everything the seed makes is marked **Demo content** (filter by it in the admin lists). Forms, leads (Form Submissions), users and your own documents are never removed.
-- Pages are created only once: the seed never overwrites a page that already exists.
-- Demo photos: put real photos named `aerial.jpg`, `masterplan.jpg`, `towers.jpg`, `tower.jpg`, `villa.jpg`, `interior.jpg` and `family.jpg` in a folder `.seed-images/` before seeding. Without that folder the template's sample images are used.
 
 ### Everyday commands
 
 - `npm run dev` — website + admin on http://localhost:3000
 - `npm run build` then `npm start` — production check
 - After changing collections or admin components: `npm run generate:types` and `npm run generate:importmap`
-- `npm run lint` — code check; `npm run check:resolver` — page-section checks
+- `npm run lint` — code check
 
 Notes: the development server creates and updates database tables by itself. For a live (production) server, use Payload migrations (`npm run payload migrate:create` / `migrate`) — see the Payload docs.
 

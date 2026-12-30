@@ -9,6 +9,7 @@ import { FormBlock } from '../../blocks/Form/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
 // Goldeneye: reusable full-width page blocks (About, Contact, …) + demo flag
 import { goldeneyePageBlocks } from '../../blocks/page'
+import { SITE_BLOCKS } from '../../blocks/page/stone' // Western Valley
 import { demoField } from '../../fields/demoField'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
@@ -78,6 +79,7 @@ export const Pages: CollectionConfig<'pages'> = {
               type: 'blocks',
               // Goldeneye: our page blocks are added after the template's own blocks
               blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, ...goldeneyePageBlocks],
+              filterOptions: SITE_BLOCKS, // Western Valley: only sections of the website's design can be added
               required: true,
               admin: {
                 initCollapsed: true,
@@ -123,7 +125,7 @@ export const Pages: CollectionConfig<'pages'> = {
       },
     },
     {
-      // Western Valley: a complete other look for the home page (src/components/homeTown)
+      // Western Valley: from the time of several home designs, not used any more
       name: 'homeDesign',
       type: 'select',
       label: 'Home page design',
@@ -134,6 +136,7 @@ export const Pages: CollectionConfig<'pages'> = {
         { label: 'The town across the river (green 3D town on the real master plan)', value: 'stone' },
       ],
       admin: {
+        hidden: true, // Western Valley: the whole website has one design now
         position: 'sidebar',
         description:
           'Only for home pages. The sections, texts, photos and prices stay the same; this changes how they look.',

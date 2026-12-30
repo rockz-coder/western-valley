@@ -14,6 +14,7 @@ export const PropertiesPage: GlobalConfig = {
     read: () => true,
   },
   admin: {
+    hidden: true, // Pushpodhara: not used by the new website (plot prices are in Pages → Home)
     description: 'Texts of the All properties page (/projects). The cards come from Properties.',
   },
   fields: [

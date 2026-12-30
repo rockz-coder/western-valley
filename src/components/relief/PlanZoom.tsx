@@ -5,7 +5,12 @@ import React, { useRef, useState } from 'react'
 import { useT } from '@/i18n/client'
 
 /** The real drawing: opens full screen, can be enlarged and moved with the mouse or finger. */
-export const PlanZoom: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
+export const PlanZoom: React.FC<{
+  src: string
+  alt: string
+  className?: string
+  children?: React.ReactNode
+}> = ({ src, alt, className = 'st-btn', children }) => {
   const t = useT()
   const box = useRef<HTMLDialogElement>(null)
   const area = useRef<HTMLDivElement>(null)
@@ -27,7 +32,7 @@ export const PlanZoom: React.FC<{ src: string; alt: string }> = ({ src, alt }) =
   return (
     <>
       <button
-        className="st-btn"
+        className={className}
         onClick={() => {
           setOpen(true)
           setZoom(1)
@@ -35,7 +40,7 @@ export const PlanZoom: React.FC<{ src: string; alt: string }> = ({ src, alt }) =
         }}
         type="button"
       >
-        {t('Open the full drawing', 'পুরো নকশা খুলুন')}
+        {children || t('Open the full drawing', 'পুরো নকশা খুলুন')}
       </button>
       <dialog aria-label={alt} className="st-zoom" onClose={() => setOpen(false)} ref={box}>
         <div className="st-zoom-b">
@@ -75,7 +80,9 @@ export const PlanZoom: React.FC<{ src: string; alt: string }> = ({ src, alt }) =
           ref={area}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- the full file is wanted here */}
-          {open && <img alt={alt} draggable={false} src={src} style={{ width: `${zoom * 100}%` }} />}
+          {open && (
+            <img alt={alt} draggable={false} src={src} style={{ width: `${zoom * 100}%` }} />
+          )}
         </div>
       </dialog>
     </>

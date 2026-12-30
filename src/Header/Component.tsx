@@ -1,16 +1,40 @@
-import { HeaderClient } from './Component.client'
-import { getMenuProjects } from './menuProjects'
-import { getCachedGlobal } from '@/utilities/getGlobals'
-import type { Locale } from '@/i18n'
 import React from 'react'
 
+import { Header as Bar, type NavItem } from '@/components/relief/Header'
+import { Fill } from '@/components/relief/parts'
+import { type Locale, pick } from '@/i18n'
+import { getCachedGlobal } from '@/utilities/getGlobals'
+import { linkHref } from '@/utilities/linkHref'
+
+/** Western Valley: the header of every page. Content: Admin → Globals → Header. */
 export async function Header({ locale = 'en' }: { locale?: Locale }) {
-  // Pushpodhara: Bangla pages read the Bangla menu texts (fallback English)
-  const headerData = await getCachedGlobal('header', 1, locale)()
-
-  // Western Valley: no typed project cards → list the published projects automatically
-  const typed = (headerData?.projectsMenu?.items?.length ?? 0) > 0
-  const projects = typed ? [] : await getMenuProjects(locale)
-
-  return <HeaderClient data={headerData} projects={projects} />
+  // Bangla pages read the Bangla menu texts (fallback English)
+  const data = await getCachedGlobal('header', 1, locale)()
+  const items: NavItem[] = (data?.navItems || []).flatMap(({ link, panelText, subItems }) => {
+    const url = linkHref(link)
+    if (!url || !link.label) return []
+    return [
+      {
+        label: link.label,
+        url,
+        text: panelText,
+        links: (subItems || []).map((s) => ({
+          label: s.label,
+          url: s.url,
+          text: s.text,
+          picture: s.image ? <Fill image={s.image} size="(max-width: 1180px) 90px, 24vw" /> : null,
+        })),
+      },
+    ]
+  })
+  return (
+    <Bar
+      items={items}
+      phone={data?.contact?.phone}
+      visit={{
+        url: data?.cta?.url || '/contact#visit',
+        label: data?.cta?.label || pick(locale)('Visit the land', 'সাইট দেখুন'),
+      }}
+    />
+  )
 }

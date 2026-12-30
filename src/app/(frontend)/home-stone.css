@@ -1,12 +1,8 @@
 /*
- * Western Valley: home design "The town across the river". Everything is inside .st, no other
- * page changes. Colours come from the place: river teal, mustard yellow, rice green, morning white.
+ * Western Valley: the design "The town across the river". Everything is inside .st, which wraps
+ * the whole website; the sections of the other pages are in pages-stone.css. Colours come from the place: river teal, mustard yellow, rice green, morning white.
  * The 3D town behind the first part is drawn by src/components/relief/world.js.
  */
-body:has(.st) .ge-header,
-body:has(.st) .ge-footer {
-  display: none;
-}
 .st {
   --deep: #042f36;
   --river: #0a5f68;

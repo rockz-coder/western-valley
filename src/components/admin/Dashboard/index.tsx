@@ -3,8 +3,6 @@ import type { AdminViewServerProps, Payload, PayloadRequest } from 'payload'
 import Link from 'next/link'
 import React from 'react'
 
-import { generatePreviewPath } from '@/utilities/generatePreviewPath'
-
 import './index.scss'
 
 /* Goldeneye: admin dashboard (design: project-sources A2 AdminDashboard) — real data only. */
@@ -13,7 +11,10 @@ type Lead = {
   id: number | string
   name: string
   phone: string
+  /** plot size of the visit form */
   property: string
+  /** field of work of the job form */
+  field: string
   plot: string
   form: string
   createdAt: string
@@ -60,7 +61,8 @@ const toLead = (doc: Record<string, unknown>): Lead => {
     id: doc.id as number,
     name: data.get('name') || '—',
     phone: data.get('phone') || '',
-    property: data.get('property') || '',
+    property: data.get('size') || '',
+    field: data.get('field') || '',
     plot: data.get('plot') || '',
     form: form || 'Form',
     createdAt: doc.createdAt as string,
@@ -87,7 +89,7 @@ const safe = async <T,>(fn: () => Promise<T>, fallback: unknown): Promise<T> => 
 const loadData = async (payload: Payload, req: PayloadRequest) => {
   const user = req.user
   const opts = { overrideAccess: false, user, depth: 0 } as const
-  const [today, week, month, total, recent30, newest, projects, drafts, updates] =
+  const [today, week, month, total, recent30, newest, published, drafts, updates] =
     await Promise.all([
       safe(
         () =>
@@ -142,30 +144,17 @@ const loadData = async (payload: Payload, req: PayloadRequest) => {
           docs: [] as never[],
         },
       ),
-      safe(
-        () =>
-          payload.find({
-            collection: 'projects',
-            draft: true,
-            limit: 100,
-            pagination: false,
-            sort: '-updatedAt',
-            ...opts,
-            select: {
-              title: true,
-              slug: true,
-              _status: true,
-              totalCount: true,
-              availableCount: true,
-              reservedCount: true,
-              soldCount: true,
-              updatedAt: true,
-            },
-          }),
-        { docs: [] as never[] },
+      Promise.all(
+        (['pages', 'posts'] as const).map((collection) =>
+          safe(
+            () =>
+              payload.count({ collection, where: { _status: { equals: 'published' } }, ...opts }),
+            { totalDocs: 0 },
+          ),
+        ),
       ),
       Promise.all(
-        (['projects', 'pages', 'posts'] as const).map((collection) =>
+        (['pages', 'posts'] as const).map((collection) =>
           safe(
             () => payload.count({ collection, where: { _status: { equals: 'draft' } }, ...opts }),
             { totalDocs: 0 },
@@ -173,7 +162,7 @@ const loadData = async (payload: Payload, req: PayloadRequest) => {
         ),
       ),
       Promise.all(
-        (['projects', 'pages', 'posts'] as const).map((collection) =>
+        (['pages', 'posts'] as const).map((collection) =>
           safe(
             () =>
               payload.find({
@@ -197,42 +186,34 @@ const loadData = async (payload: Payload, req: PayloadRequest) => {
       ),
     ])
 
+  const home = await safe(
+    () =>
+      payload.find({
+        collection: 'pages',
+        where: { slug: { equals: 'home' } },
+        limit: 1,
+        ...opts,
+        select: { slug: true },
+      }),
+    { docs: [] as never[] },
+  )
   const leads30 = (recent30.docs as unknown as Record<string, unknown>[]).map(toLead)
-  const projectDocs = projects.docs as unknown as {
-    id: number
-    title: string
-    slug?: string
-    _status?: string
-    totalCount?: number
-    availableCount?: number
-    reservedCount?: number
-    soldCount?: number
-  }[]
-  const sum = (k: 'availableCount' | 'reservedCount' | 'soldCount' | 'totalCount') =>
-    projectDocs.reduce((s, p) => s + (p[k] || 0), 0)
 
   return {
     leadsToday: today.totalDocs,
     leadsWeek: week.totalDocs,
     leadsMonth: month.totalDocs,
     leadsTotal: total.totalDocs,
-    byProperty: countBy(leads30, (l) => l.property).slice(0, 6),
+    byProperty: countBy(leads30, (l) => l.property.split(',')[0]).slice(0, 6),
     byForm: countBy(leads30, (l) => l.form),
     newest: (newest.docs as unknown as Record<string, unknown>[]).map(toLead),
-    projects: projectDocs,
-    published: projectDocs.filter((p) => p._status === 'published').length,
-    available: sum('availableCount'),
-    reserved: sum('reservedCount'),
-    sold: sum('soldCount'),
-    drafts: {
-      properties: drafts[0].totalDocs,
-      pages: drafts[1].totalDocs,
-      posts: drafts[2].totalDocs,
-    },
+    published: { pages: published[0].totalDocs, posts: published[1].totalDocs },
+    drafts: { pages: drafts[0].totalDocs, posts: drafts[1].totalDocs },
     updates: updates
       .flat()
       .sort((a, b) => +new Date(b.updatedAt) - +new Date(a.updatedAt))
       .slice(0, 5),
+    home: home.docs[0]?.id,
   }
 }
 
@@ -271,7 +252,7 @@ export const GoldeneyeDashboard = async (props: AdminViewServerProps) => {
     timeZone: TZ,
   })
   const col = (slug: string) => `${admin}/collections/${slug}`
-  const labels: Record<string, string> = { projects: 'Property', pages: 'Page', posts: 'Post' }
+  const labels: Record<string, string> = { pages: 'Page', posts: 'Post' }
 
   return (
     <div className="ge-dash">
@@ -287,8 +268,8 @@ export const GoldeneyeDashboard = async (props: AdminViewServerProps) => {
           <a className="ge-dash__btn" href="/" rel="noopener noreferrer" target="_blank">
             View site ↗
           </a>
-          <Link className="ge-dash__btn ge-dash__btn--primary" href={`${col('projects')}/create`}>
-            + Create property
+          <Link className="ge-dash__btn ge-dash__btn--primary" href={`${col('posts')}/create`}>
+            + Write a post
           </Link>
         </div>
       </div>
@@ -305,23 +286,18 @@ export const GoldeneyeDashboard = async (props: AdminViewServerProps) => {
           <strong>{d.leadsTotal}</strong>
           <small>{d.leadsMonth} in the last 30 days</small>
         </Link>
-        <Link className="ge-dash__stat" href={col('projects')}>
-          <span>Properties published</span>
-          <strong>{d.published}</strong>
+        <Link className="ge-dash__stat" href={col('pages')}>
+          <span>Pages published</span>
+          <strong>{d.published.pages}</strong>
           <small>
-            {d.drafts.properties} draft{d.drafts.properties === 1 ? '' : 's'}
+            {d.drafts.pages} draft{d.drafts.pages === 1 ? '' : 's'}
           </small>
         </Link>
-        <Link className="ge-dash__stat is-gold" href={col('projects')}>
-          <span>Reserved units</span>
-          <strong>{d.reserved}</strong>
-          <small>{d.sold} sold</small>
-        </Link>
-        <Link className="ge-dash__stat" href={col('projects')}>
-          <span>Units & plots available</span>
-          <strong>{d.available}</strong>
+        <Link className="ge-dash__stat" href={col('posts')}>
+          <span>Posts published</span>
+          <strong>{d.published.posts}</strong>
           <small>
-            across {d.projects.length} propert{d.projects.length === 1 ? 'y' : 'ies'}
+            {d.drafts.posts} draft{d.drafts.posts === 1 ? '' : 's'}
           </small>
         </Link>
       </div>
@@ -330,13 +306,11 @@ export const GoldeneyeDashboard = async (props: AdminViewServerProps) => {
       <div className="ge-dash__row">
         <section className="ge-dash__card ge-dash__card--wide">
           <div className="ge-dash__card-head">
-            <h2>Leads by property · last 30 days</h2>
+            <h2>Leads by plot size · last 30 days</h2>
             <Link href={col('form-submissions')}>All leads →</Link>
           </div>
           <Bars empty="No leads in the last 30 days yet." rows={d.byProperty} />
-          <p className="ge-dash__note">
-            From the forms on the property pages (callback, hold, brochure).
-          </p>
+          <p className="ge-dash__note">From the site visit form and the contact form.</p>
         </section>
         <section className="ge-dash__card">
           <div className="ge-dash__card-head">
@@ -375,8 +349,8 @@ export const GoldeneyeDashboard = async (props: AdminViewServerProps) => {
                         <small>{lead.phone}</small>
                       </td>
                       <td>
-                        {lead.plot ? `Plot / unit ${lead.plot}` : '—'}
-                        <small>{lead.property}</small>
+                        {lead.property || lead.field || '—'}
+                        {lead.plot && <small>Plot {lead.plot}</small>}
                       </td>
                       <td>
                         <span className="ge-dash__pill">{lead.form}</span>
@@ -394,39 +368,19 @@ export const GoldeneyeDashboard = async (props: AdminViewServerProps) => {
           )}
         </section>
 
-        <section className="ge-dash__card ge-dash__card--dark">
+        <section className="ge-dash__card">
           <div className="ge-dash__card-head">
-            <h2>Inventory by property</h2>
+            <h2>Quick actions</h2>
           </div>
-          {d.projects.length ? (
-            <div className="ge-dash__inventory">
-              {d.projects.slice(0, 6).map((p) => {
-                const total = p.totalCount || 0
-                const pct = (n?: number) => (total ? `${((n || 0) / total) * 100}%` : '0%')
-                return (
-                  <Link className="ge-dash__inv" href={`${col('projects')}/${p.id}`} key={p.id}>
-                    <span className="ge-dash__inv-head">
-                      <strong>{p.title}</strong>
-                      <small>
-                        {p.availableCount || 0} available / {total}
-                      </small>
-                    </span>
-                    <span className="ge-dash__inv-bar">
-                      <span className="is-available" style={{ width: pct(p.availableCount) }} />
-                      <span className="is-reserved" style={{ width: pct(p.reservedCount) }} />
-                      <span className="is-sold" style={{ width: pct(p.soldCount) }} />
-                    </span>
-                  </Link>
-                )
-              })}
-              <p className="ge-dash__legend">
-                <span className="is-available" /> Available <span className="is-reserved" />{' '}
-                Reserved <span className="is-sold" /> Sold
-              </p>
-            </div>
-          ) : (
-            <p className="ge-dash__empty">No properties yet.</p>
-          )}
+          <div className="ge-dash__quick">
+            {d.home && (
+              <Link href={`${col('pages')}/${d.home}`}>Change plot prices (Home page) →</Link>
+            )}
+            <Link href={`${col('posts')}/create`}>Write a blog post →</Link>
+            <Link href={col('forms')}>Edit the forms →</Link>
+            <Link href={`${admin}/globals/header`}>Edit the menu and phone (Header) →</Link>
+            <Link href={`${admin}/globals/footer`}>Edit the footer →</Link>
+          </div>
         </section>
       </div>
 
@@ -437,10 +391,6 @@ export const GoldeneyeDashboard = async (props: AdminViewServerProps) => {
             <h2>Content & activity</h2>
           </div>
           <div className="ge-dash__drafts">
-            <Link href={`${col('projects')}?where[_status][equals]=draft`}>
-              <strong>{d.drafts.properties}</strong>
-              <span>Property drafts</span>
-            </Link>
             <Link href={`${col('pages')}?where[_status][equals]=draft`}>
               <strong>{d.drafts.pages}</strong>
               <span>Page drafts</span>
@@ -462,32 +412,6 @@ export const GoldeneyeDashboard = async (props: AdminViewServerProps) => {
               </li>
             ))}
           </ul>
-        </section>
-        <section className="ge-dash__card">
-          <div className="ge-dash__card-head">
-            <h2>Quick actions</h2>
-          </div>
-          <div className="ge-dash__quick">
-            <Link href={`${col('projects')}/create`}>Create a property →</Link>
-            <Link href={`${col('property-categories')}/create`}>Add a category (chip) →</Link>
-            <Link href={`${col('posts')}/create`}>Write a news post →</Link>
-            <Link href={`${admin}/globals/header`}>Edit the offer bar (Header) →</Link>
-            {d.projects[0]?.slug && (
-              <a
-                href={
-                  generatePreviewPath({
-                    collection: 'projects',
-                    slug: d.projects[0].slug,
-                    req,
-                  }) ?? undefined
-                }
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Open “{d.projects[0].title}” ↗
-              </a>
-            )}
-          </div>
         </section>
       </div>
     </div>

@@ -19,5 +19,12 @@ export const CIRCLE: [number, number]
 export const BRIDGE: [number, number]
 export function World(
   canvas: HTMLCanvasElement,
-  o: { small: boolean; calm: boolean; clear?: boolean; town: unknown; ground: unknown; far: unknown },
+  o: {
+    small: boolean
+    calm: boolean
+    clear?: boolean
+    town: unknown
+    ground: unknown
+    far: unknown
+  },
 ): TownApi

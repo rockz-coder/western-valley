@@ -3,9 +3,32 @@ import type { Block, Field } from 'payload'
 import { buttonsField, headingField, plainText, simpleLink, textField } from './fields'
 
 /*
- * Western Valley: the sections of the home design "The town across the river"
- * (Pages → sidebar "Home page design"). Front end: src/components/relief.
+ * Western Valley: the sections of the website, design "The town across the river"
+ * (Pages → Content). Front end: src/components/relief.
  */
+
+const picture = (name = 'image', label = 'Picture', required = false): Field => ({
+  name,
+  type: 'upload',
+  relationTo: 'media',
+  label,
+  required,
+})
+const row = (...fields: Field[]): Field => ({ type: 'row', fields })
+const list = (
+  name: string,
+  label: string,
+  max: number,
+  fields: Field[],
+  description?: string,
+): Field => ({
+  name,
+  type: 'array',
+  label,
+  maxRows: max,
+  admin: { initCollapsed: true, description },
+  fields,
+})
 
 const items = (label: string, max: number): Field => ({
   name: 'items',
@@ -13,7 +36,10 @@ const items = (label: string, max: number): Field => ({
   label,
   maxRows: max,
   admin: { initCollapsed: true },
-  fields: [plainText('title', 'Title', { required: true }), textField('text', 'Text', undefined, 2)],
+  fields: [
+    plainText('title', 'Title', { required: true }),
+    textField('text', 'Text', undefined, 2),
+  ],
 })
 
 /* ---------------- 1. The model of the town ---------------- */
@@ -93,8 +119,11 @@ export const GeStonePricesBlock: Block = {
       name: 'rows',
       type: 'array',
       label: 'Price list (lakh taka per katha)',
-      minRows: 1,
-      admin: { initCollapsed: true },
+      admin: {
+        initCollapsed: true,
+        description:
+          'Write the prices on the Home page only. Empty here = the list of the Home page is used.',
+      },
       fields: [
         {
           type: 'row',
@@ -164,22 +193,25 @@ export const GeStoneSiteBlock: Block = {
   fields: [
     headingField(),
     textField('text', 'Text'),
-    // (kept from the first version of this design, not shown any more)
-    { name: 'image', type: 'upload', relationTo: 'media', label: 'Big photo', admin: { hidden: true } },
-    { name: 'film', type: 'text', admin: { hidden: true } },
-    { name: 'filmText', type: 'text', localized: true, admin: { hidden: true } },
     {
       name: 'photos',
       type: 'array',
       label: 'Wall of photos and films (they move while the visitor scrolls)',
       maxRows: 24,
-      admin: { initCollapsed: true, description: 'Choose a photo, or write the address of a film.' },
+      admin: {
+        initCollapsed: true,
+        description: 'Choose a photo, or write the address of a film.',
+      },
       fields: [
         { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo' },
-        plainText('film', 'or film (address of an mp4 file; a jpg with the same name is its first picture)', {
-          localized: false,
-          placeholder: '/film/site-pour.mp4',
-        }),
+        plainText(
+          'film',
+          'or film (address of an mp4 file; a jpg with the same name is its first picture)',
+          {
+            localized: false,
+            placeholder: '/film/site-pour.mp4',
+          },
+        ),
         { name: 'tall', type: 'checkbox', label: 'The film is taller than wide' },
         plainText('text', 'Words on the picture'),
       ],
@@ -197,6 +229,7 @@ export const GeStoneSiteBlock: Block = {
         textField('text', 'Text', undefined, 2),
       ],
     },
+    simpleLink('link', 'Button'),
   ],
 }
 
@@ -239,6 +272,7 @@ export const GeStoneBridgeBlock: Block = {
       ],
     },
     textField('note', 'Small note', undefined, 2),
+    simpleLink('link', 'Button'),
   ],
 }
 
@@ -253,6 +287,7 @@ export const GeStonePlanBlock: Block = {
     { name: 'image', type: 'upload', relationTo: 'media', label: 'The drawing' },
     plainText('caption', 'Words under the drawing'),
     items('What has its own place on the plan', 9),
+    simpleLink('link', 'Button'),
   ],
 }
 
@@ -278,6 +313,7 @@ export const GeStonePapersBlock: Block = {
         textField('text', 'Text', undefined, 2),
       ],
     },
+    simpleLink('link', 'Button'),
   ],
 }
 
@@ -289,12 +325,10 @@ function headingField2(name: string, label: string): Field {
 export const GeStoneVisitBlock: Block = {
   slug: 'geStoneVisit',
   interfaceName: 'GeStoneVisitBlock',
-  labels: { singular: 'Visit form + offices', plural: 'Visit forms + offices' },
+  labels: { singular: 'Form (visit, message, job)', plural: 'Forms (visit, message, job)' },
   fields: [
     headingField(),
     textField('text', 'Text'),
-    { name: 'image', type: 'upload', relationTo: 'media', label: 'Picture' },
-    plainText('imageText', 'Words under the picture'),
     {
       name: 'form',
       type: 'relationship',
@@ -302,25 +336,292 @@ export const GeStoneVisitBlock: Block = {
       label: 'Form',
       admin: { description: 'Messages arrive in Form Submissions.' },
     },
+    plainText('phone', 'Phone (large)', { localized: false }),
     {
-      name: 'offices',
-      type: 'array',
-      label: 'Offices',
-      maxRows: 3,
-      admin: { initCollapsed: true },
-      fields: [
-        plainText('name', 'Name', { required: true }),
-        textField('address', 'Address', undefined, 2),
+      name: 'look',
+      type: 'select',
+      label: 'Look',
+      defaultValue: 'evening',
+      options: [
+        { label: 'Evening picture of the town', value: 'evening' },
+        { label: 'Light, without picture', value: 'plain' },
       ],
     },
+    plainText('thanks', 'Words after the form is sent'),
+  ],
+}
+
+/* ================= sections of the other pages ================= */
+
+/* ---------------- Top of a page ---------------- */
+export const GeStoneTopBlock: Block = {
+  slug: 'geStoneTop',
+  interfaceName: 'GeStoneTopBlock',
+  labels: { singular: 'Top of the page', plural: 'Tops of the page' },
+  fields: [
+    headingField(undefined, true),
+    textField('text', 'Text'),
+    buttonsField('buttons', 'Buttons (the first one is the main button)'),
+    picture('image', 'Picture (empty = a quiet top without picture)'),
+  ],
+}
+
+/* ---------------- A walk through the town ---------------- */
+export const GeStoneZonesBlock: Block = {
+  slug: 'geStoneZones',
+  interfaceName: 'GeStoneZonesBlock',
+  labels: {
+    singular: 'Parts of the town (large pictures)',
+    plural: 'Parts of the town (large pictures)',
+  },
+  fields: [
+    headingField(),
+    textField('text', 'Text'),
+    list('items', 'Parts', 9, [
+      picture('image', 'Picture', true),
+      plainText('title', 'Name', { required: true }),
+      textField('text', 'Text', undefined, 3),
+    ]),
+    plainText('note', 'Small note'),
+  ],
+}
+
+/* ---------------- The plan, layer by layer ---------------- */
+export const GeStoneLayersBlock: Block = {
+  slug: 'geStoneLayers',
+  interfaceName: 'GeStoneLayersBlock',
+  labels: { singular: 'Plan finder (lights up plots)', plural: 'Plan finders (light up plots)' },
+  fields: [
+    headingField(),
+    textField('text', 'Text'),
+    textField('note', 'Small note', undefined, 2),
+  ],
+}
+
+/* ---------------- Heading with a list ---------------- */
+export const GeStoneListBlock: Block = {
+  slug: 'geStoneList',
+  interfaceName: 'GeStoneListBlock',
+  labels: { singular: 'Heading with a list', plural: 'Headings with a list' },
+  fields: [
+    headingField(),
+    textField('text', 'Text'),
+    picture('image', 'Picture (optional)'),
     {
-      type: 'row',
-      fields: [
-        plainText('phone', 'Phone', { width: '33%', localized: false }),
-        plainText('phone2', 'Second phone', { width: '33%', localized: false }),
-        plainText('email', 'Email', { width: '34%', localized: false }),
+      name: 'look',
+      type: 'select',
+      label: 'Look',
+      defaultValue: 'rows',
+      options: [
+        { label: 'Rows beside the heading', value: 'rows' },
+        { label: 'Three columns under the heading', value: 'columns' },
       ],
     },
+    items('List', 16),
+    textField('note', 'Small note', undefined, 2),
+    simpleLink('link', 'Button'),
+  ],
+}
+
+/* ---------------- Plot sizes on one street ---------------- */
+export const GeStoneSizesBlock: Block = {
+  slug: 'geStoneSizes',
+  interfaceName: 'GeStoneSizesBlock',
+  labels: { singular: 'Plot sizes (drawn to scale)', plural: 'Plot sizes (drawn to scale)' },
+  fields: [
+    headingField(),
+    textField('text', 'Text'),
+    list(
+      'items',
+      'Words under each size',
+      6,
+      [
+        {
+          name: 'katha',
+          type: 'select',
+          label: 'Size',
+          required: true,
+          options: ['3', '5', '6', '7.5', '10', '20'].map((v) => ({
+            label: `${v} katha`,
+            value: v,
+          })),
+        },
+        textField('text', 'Text', undefined, 2),
+      ],
+      'The feet come from the master plan (src/components/relief/plan.ts).',
+    ),
+    textField('note', 'Small note', undefined, 2),
+  ],
+}
+
+/* ---------------- Price list ---------------- */
+export const GeStoneTableBlock: Block = {
+  slug: 'geStoneTable',
+  interfaceName: 'GeStoneTableBlock',
+  labels: { singular: 'Price list (table)', plural: 'Price lists (table)' },
+  fields: [
+    headingField(),
+    {
+      ...textField('text', 'Text'),
+      admin: {
+        rows: 3,
+        description: 'The prices come from the Home page → "Plot prices (calculator)".',
+      },
+    } as Field,
+    textField('note', 'Small note', undefined, 2),
+  ],
+}
+
+/* ---------------- Photos and films with a filter ---------------- */
+export const GeStoneGalleryBlock: Block = {
+  slug: 'geStoneGallery',
+  interfaceName: 'GeStoneGalleryBlock',
+  labels: { singular: 'Gallery (photos + films)', plural: 'Galleries (photos + films)' },
+  fields: [
+    headingField(),
+    textField('text', 'Text'),
+    list(
+      'photos',
+      'Photos and films',
+      80,
+      [
+        picture('image', 'Photo'),
+        plainText(
+          'film',
+          'or film (address of an mp4 file; a jpg with the same name is its first picture)',
+          {
+            localized: false,
+            placeholder: '/film/site-pour.mp4',
+          },
+        ),
+        { name: 'tall', type: 'checkbox', label: 'The film is taller than wide' },
+        plainText('text', 'Words on the picture'),
+      ],
+      'New photos from the site: add them at the top.',
+    ),
+  ],
+}
+
+/* ---------------- Picture and text ---------------- */
+export const GeStoneStoryBlock: Block = {
+  slug: 'geStoneStory',
+  interfaceName: 'GeStoneStoryBlock',
+  labels: { singular: 'Picture + text', plural: 'Pictures + text' },
+  fields: [
+    headingField(),
+    textField('text', 'Text', undefined, 6),
+    picture(),
+    plainText('caption', 'Words under the picture'),
+    {
+      name: 'side',
+      type: 'select',
+      label: 'Picture',
+      defaultValue: 'right',
+      options: [
+        { label: 'Right of the text', value: 'right' },
+        { label: 'Left of the text', value: 'left' },
+      ],
+    },
+    simpleLink('link', 'Button'),
+  ],
+}
+
+/* ---------------- Papers to open and download ---------------- */
+export const GeStoneFilesBlock: Block = {
+  slug: 'geStoneFiles',
+  interfaceName: 'GeStoneFilesBlock',
+  labels: {
+    singular: 'Drawings and papers (open + download)',
+    plural: 'Drawings and papers (open + download)',
+  },
+  fields: [
+    headingField(),
+    textField('text', 'Text'),
+    list('items', 'Papers', 12, [
+      picture('image', 'Picture of the paper', true),
+      plainText('title', 'Name', { required: true }),
+      textField('text', 'What it is', undefined, 3),
+    ]),
+  ],
+}
+
+/* ---------------- Map ---------------- */
+export const GeStoneMapBlock: Block = {
+  slug: 'geStoneMap',
+  interfaceName: 'GeStoneMapBlock',
+  labels: { singular: 'Google map', plural: 'Google maps' },
+  fields: [
+    headingField(),
+    textField('text', 'Text'),
+    picture('image', 'Picture before the map is opened'),
+    row(
+      plainText('place', 'Place for Google Maps (coordinates or address)', {
+        required: true,
+        width: '70%',
+        localized: false,
+        placeholder: '23.8179509, 90.3114309',
+      }),
+      { name: 'zoom', type: 'number', label: 'Zoom', defaultValue: 13, admin: { width: '30%' } },
+    ),
+  ],
+}
+
+/* ---------------- Offices ---------------- */
+export const GeStoneOfficesBlock: Block = {
+  slug: 'geStoneOffices',
+  interfaceName: 'GeStoneOfficesBlock',
+  labels: { singular: 'Offices', plural: 'Offices' },
+  fields: [
+    headingField(),
+    textField('text', 'Text'),
+    list('items', 'Offices', 6, [
+      plainText('name', 'Name', { required: true }),
+      textField('address', 'Address', undefined, 2),
+      row(
+        plainText('phone', 'Phone', { width: '50%', localized: false }),
+        plainText('email', 'Email', { width: '50%', localized: false }),
+      ),
+    ]),
+  ],
+}
+
+/* ---------------- People ---------------- */
+export const GeStonePeopleBlock: Block = {
+  slug: 'geStonePeople',
+  interfaceName: 'GeStonePeopleBlock',
+  labels: { singular: 'People', plural: 'People' },
+  fields: [
+    headingField(),
+    textField('text', 'Text'),
+    list('items', 'People', 12, [
+      picture('image', 'Photo'),
+      plainText('name', 'Name', { required: true }),
+      plainText('role', 'Role'),
+      textField('text', 'Text', undefined, 3),
+    ]),
+  ],
+}
+
+/* ---------------- Where to go next ---------------- */
+export const GeStoneNextBlock: Block = {
+  slug: 'geStoneNext',
+  interfaceName: 'GeStoneNextBlock',
+  labels: { singular: 'Next pages (large pictures)', plural: 'Next pages (large pictures)' },
+  fields: [
+    headingField(),
+    list('items', 'Pages', 3, [
+      picture('image', 'Picture', true),
+      row(
+        plainText('title', 'Name', { required: true, width: '50%' }),
+        plainText('url', 'Link', {
+          required: true,
+          width: '50%',
+          localized: false,
+          placeholder: '/location',
+        }),
+      ),
+      plainText('text', 'Short text'),
+    ]),
   ],
 }
 
@@ -333,4 +634,20 @@ export const stoneBlocks: Block[] = [
   GeStonePlanBlock,
   GeStonePapersBlock,
   GeStoneVisitBlock,
+  GeStoneTopBlock,
+  GeStoneZonesBlock,
+  GeStoneLayersBlock,
+  GeStoneListBlock,
+  GeStoneSizesBlock,
+  GeStoneTableBlock,
+  GeStoneGalleryBlock,
+  GeStoneStoryBlock,
+  GeStoneFilesBlock,
+  GeStoneMapBlock,
+  GeStoneOfficesBlock,
+  GeStonePeopleBlock,
+  GeStoneNextBlock,
 ]
+
+/** Only these can be added in Pages → Content: the sections of the website's design. */
+export const SITE_BLOCKS = [...stoneBlocks.map((x) => x.slug), 'geAccordion', 'geText']

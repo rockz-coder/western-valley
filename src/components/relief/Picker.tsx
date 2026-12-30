@@ -14,10 +14,7 @@ export const Picker: React.FC<{ from: number | null }> = ({ from }) => {
   const locale = useLocale()
   const [now, setNow] = useState<Choice>({ kind: 0 })
   useEffect(() => {
-    const offs = [
-      onChoice(setNow),
-      onTool((what) => what === 'whole' && setNow({ kind: 0 })),
-    ]
+    const offs = [onChoice(setNow), onTool((what) => what === 'whole' && setNow({ kind: 0 }))]
     return () => offs.forEach((off) => off())
   }, [])
   const { kind, plot } = now
@@ -32,7 +29,12 @@ export const Picker: React.FC<{ from: number | null }> = ({ from }) => {
       <div aria-label={t('Plot size', 'প্লটের মাপ')} className="st-dock-l" role="group">
         <p>{t('Find your plot', 'প্লট খুঁজুন')}</p>
         {SIZES.map((s) => (
-          <button aria-pressed={kind === s.kind} key={s.kind} onClick={() => press(s.kind)} type="button">
+          <button
+            aria-pressed={kind === s.kind}
+            key={s.kind}
+            onClick={() => press(s.kind)}
+            type="button"
+          >
             <i style={{ width: s.wide * 0.3, height: s.long * 0.26 }} />
             <span>
               <b>{n(s.katha)}</b> {t('katha', 'কাঠা')}
@@ -71,7 +73,10 @@ export const Picker: React.FC<{ from: number | null }> = ({ from }) => {
           <p>
             <b>{t('Every plot of the plan is here', 'প্ল্যানের সব প্লট এখানে')}</b>
             <span>
-              {t('Choose a size, or click a plot in the town', 'মাপ বেছে নিন, বা শহরের কোনো প্লটে ক্লিক করুন')}
+              {t(
+                'Choose a size, or click a plot in the town',
+                'মাপ বেছে নিন, বা শহরের কোনো প্লটে ক্লিক করুন',
+              )}
             </span>
           </p>
         )}

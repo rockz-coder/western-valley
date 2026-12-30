@@ -36,6 +36,7 @@ export const PropertyCategories: CollectionConfig<'property-categories'> = {
     update: authenticated,
   },
   admin: {
+    hidden: true, // Pushpodhara: not used by the new website (plot prices are in Pages → Home)
     group: PROPERTIES_GROUP,
     useAsTitle: 'title',
     defaultColumns: ['title', 'baseType', 'sizeSq', 'price', 'status'],

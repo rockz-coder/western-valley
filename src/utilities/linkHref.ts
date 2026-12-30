@@ -15,7 +15,7 @@ export const linkHref = (link?: LinkData | null): string => {
   if (link.type === 'reference' && link.reference && typeof link.reference.value === 'object') {
     const slug = link.reference.value.slug
     if (!slug) return ''
-    return `${link.reference.relationTo !== 'pages' ? `/${link.reference.relationTo}` : ''}/${slug}`
+    return `${link.reference.relationTo !== 'pages' ? '/blog' : ''}/${slug}`
   }
   return link.url || ''
 }

@@ -38,6 +38,7 @@ export const Projects: CollectionConfig<'projects'> = {
     update: authenticated,
   },
   admin: {
+    hidden: true, // Pushpodhara: not used by the new website (plot prices are in Pages → Home)
     group: PROPERTIES_GROUP,
     useAsTitle: 'title',
     // Title column shows the featured image thumbnail; last column has View / Edit buttons

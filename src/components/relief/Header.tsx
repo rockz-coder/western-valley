@@ -4,11 +4,16 @@ import { usePathname } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
 
 import { WesternValleyLogo } from '@/components/WesternValleyLogo'
-import { num, pathFor } from '@/i18n'
+import { num, pathFor, stripLocale } from '@/i18n'
 import { Link, useLocale, useT } from '@/i18n/client'
 import { telHref } from '@/utilities/linkHref'
 
 export type NavLink = { label: string; url: string }
+export type NavItem = NavLink & {
+  text?: string | null
+  /** links in the panel that opens under the word; none = a plain link */
+  links: (NavLink & { text?: string | null; picture?: React.ReactNode })[]
+}
 
 /** The other language, on the same page. */
 const Lang: React.FC = () => {
@@ -32,33 +37,32 @@ const Lang: React.FC = () => {
 
 /**
  * The header: a white bar that floats over the town. Its lower edge is the river: a small boat
- * sails along it while the visitor reads down the page, and the part of the page that is on the
- * screen is marked in the menu.
+ * sails along it while the visitor reads down the page. Menu words open a wide panel with
+ * pictures of the town. On phones the same menu opens under the bar.
  */
-export const Header: React.FC<{ links: NavLink[]; phone?: string | null; visit: NavLink }> = ({
-  links,
+export const Header: React.FC<{ items: NavItem[]; phone?: string | null; visit: NavLink }> = ({
+  items,
   phone,
   visit,
 }) => {
   const t = useT()
   const locale = useLocale()
+  const path = stripLocale(usePathname() || '/')
   const [open, setOpen] = useState(false)
-  const [now, setNow] = useState('')
+  /** the word whose panel is open */
+  const [at, setAt] = useState<number | null>(null)
   const bar = useRef<HTMLElement>(null)
   const button = useRef<HTMLButtonElement>(null)
+  const wait = useRef<ReturnType<typeof setTimeout>>(undefined)
+
   useEffect(() => {
     let raf = 0
     const on = () => {
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
         const all = document.documentElement.scrollHeight - window.innerHeight
-        bar.current?.style.setProperty('--sail', (window.scrollY / Math.max(1, all)).toFixed(4))
-        const parts = [...links, visit].map((l) => l.url)
-        const hit = parts.filter((u) => {
-          const r = u.startsWith('#') && document.querySelector(u)?.getBoundingClientRect()
-          return r && r.top < window.innerHeight * 0.45 && r.bottom > window.innerHeight * 0.45
-        })
-        setNow(hit[0] || '')
+        const now = Math.min(1, window.scrollY / Math.max(1, all))
+        bar.current?.style.setProperty('--sail', now.toFixed(4))
       })
     }
     on()
@@ -69,22 +73,46 @@ export const Header: React.FC<{ links: NavLink[]; phone?: string | null; visit: 
       window.removeEventListener('scroll', on)
       window.removeEventListener('resize', on)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the links never change while the page is open
-  }, [])
+  }, [path])
+
+  const shut = () => {
+    clearTimeout(wait.current)
+    setOpen(false)
+    setAt(null)
+  }
+  const busy = open || at !== null
   useEffect(() => {
-    if (!open) return
+    if (!busy) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
-      setOpen(false)
-      button.current?.focus()
+      if (open) button.current?.focus()
+      shut()
     }
-    document.documentElement.style.overflow = 'hidden'
+    const onDown = (e: PointerEvent) => {
+      if (!bar.current?.contains(e.target as Node)) shut()
+    }
     window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onDown)
+    }
+  }, [busy, open])
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? 'hidden' : ''
     return () => {
       document.documentElement.style.overflow = ''
-      window.removeEventListener('keydown', onKey)
     }
   }, [open])
+
+  /** the panel follows the mouse on wide screens; on phones it opens with a tap */
+  const hover = (i: number | null) => (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || open) return
+    clearTimeout(wait.current)
+    wait.current = setTimeout(() => setAt(i), i === null ? 220 : 90)
+  }
+  const here = (url: string) => url.split('#')[0] === path
+
   return (
     <header className={`st-hd${open ? ' open' : ''}`} ref={bar}>
       <div className="st-bar">
@@ -92,22 +120,59 @@ export const Header: React.FC<{ links: NavLink[]; phone?: string | null; visit: 
           aria-label={t('Dhaka Western Valley, home', 'ঢাকা ওয়েস্টার্ন ভ্যালি, হোম')}
           className="st-logo"
           href="/"
+          onClick={shut}
         >
           <WesternValleyLogo height={52} />
         </Link>
-        <nav aria-label={t('Main', 'প্রধান মেনু')} id="st-nav">
+        <nav aria-label={t('Main', 'প্রধান মেনু')} id="st-nav" onPointerLeave={hover(null)}>
           <ul>
-            {links.map((l) => (
-              <li key={l.url}>
-                <Link
-                  aria-current={now === l.url ? 'true' : undefined}
-                  href={l.url}
-                  onClick={() => setOpen(false)}
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+            {items.map((x, i) => {
+              const now = here(x.url) || x.links.some((l) => here(l.url))
+              if (!x.links.length)
+                return (
+                  <li key={x.label} onPointerEnter={hover(null)}>
+                    <Link aria-current={now ? 'page' : undefined} href={x.url} onClick={shut}>
+                      {x.label}
+                    </Link>
+                  </li>
+                )
+              return (
+                <li key={x.label} onPointerEnter={hover(i)}>
+                  <button
+                    aria-controls={`st-drop-${i}`}
+                    aria-current={now ? 'true' : undefined}
+                    aria-expanded={at === i}
+                    onClick={() => {
+                      clearTimeout(wait.current)
+                      setAt(at === i ? null : i)
+                    }}
+                    type="button"
+                  >
+                    {x.label}
+                  </button>
+                  <div className={`st-drop${at === i ? ' on' : ''}`} id={`st-drop-${i}`}>
+                    <div>
+                      {x.text && <p>{x.text}</p>}
+                      <ul className={x.links.some((l) => l.picture) ? 'pics' : ''}>
+                        {x.links.map((l) => (
+                          <li key={l.url}>
+                            <Link
+                              aria-current={here(l.url) ? 'page' : undefined}
+                              href={l.url}
+                              onClick={shut}
+                            >
+                              {l.picture && <span className="st-drop-p">{l.picture}</span>}
+                              <b>{l.label}</b>
+                              {l.text && <small>{l.text}</small>}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
           </ul>
           <div className="st-nav-more">
             {phone && <a href={telHref(phone)}>{num(phone, locale)}</a>}
@@ -121,7 +186,7 @@ export const Header: React.FC<{ links: NavLink[]; phone?: string | null; visit: 
               {num(phone, locale)}
             </a>
           )}
-          <Link className="st-btn" href={visit.url} onClick={() => setOpen(false)}>
+          <Link className="st-btn" href={visit.url} onClick={shut}>
             {visit.label}
           </Link>
           <button
@@ -129,7 +194,7 @@ export const Header: React.FC<{ links: NavLink[]; phone?: string | null; visit: 
             aria-expanded={open}
             aria-label={open ? t('Close the menu', 'মেনু বন্ধ করুন') : t('Menu', 'মেনু')}
             className="st-burger"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => (open ? shut() : setOpen(true))}
             ref={button}
             type="button"
           >
