@@ -131,6 +131,7 @@ export const Pages: CollectionConfig<'pages'> = {
       options: [
         { label: 'Standard page', value: 'standard' },
         { label: 'The living master plan (3D town with your plots)', value: 'town' },
+        { label: 'Carved in stone (stone model of the real master plan)', value: 'stone' },
       ],
       admin: {
         position: 'sidebar',

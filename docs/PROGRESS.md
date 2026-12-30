@@ -341,3 +341,9 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 ## New home page live (27 Dec 2026)
 - The new design is now the Home page `/`. The old home page is kept in Pages as **Home (old design)** (`/home-old`, not published).
 - `npm run home:switch -- --back` puts the old one back; the website shows it after the next deploy.
+
+## New home page "Carved in stone" (30 Dec 2026, waits for approval)
+- `/home-3` and `/bn/home-3`: the real master plan as a stone model with about 10,300 plots. Choose a size and all plots of that size rise in gold; scrolling flies to the canals, the bridge, the commercial circle, the duplex zones and one plot. Then numbers, price calculator (true scale), site photos and film, bridge film + travel times, zoomable master plan, papers, buying steps, questions, visit form. Own header and footer.
+- Admin: **Pages → Home 3** (all texts, prices, photos, times, offices), sidebar **Home page design → Carved in stone**. Messages: **Form Submissions** (form "Visit the land (home page)").
+- Put it in a database: the new tables first (`npm run dev` once), then `npm run home:stone` (draft) or `npm run home:stone -- --publish`.
+- Computers without 3D see a still picture of the model.

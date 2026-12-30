@@ -10,6 +10,7 @@ import { homeStatic } from '@/endpoints/seed/home-static'
 import PageClient from '@/app/(frontend)/[slug]/page.client'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { HomeTown } from '@/components/homeTown' // Western Valley: home design
+import { HomeStone } from '@/components/relief' // Western Valley: home design
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { RenderHero } from '@/heros/RenderHero'
 import type { Locale } from '@/i18n'
@@ -76,6 +77,8 @@ export async function CmsPage({ slug = 'home', locale }: { slug?: string; locale
       {/* Western Valley: a home page can use the complete design "The living master plan" */}
       {page.homeDesign === 'town' ? (
         <HomeTown blocks={layout} locale={locale} />
+      ) : page.homeDesign === 'stone' ? (
+        <HomeStone blocks={layout} locale={locale} />
       ) : (
         <RenderBlocks blocks={layout} />
       )}

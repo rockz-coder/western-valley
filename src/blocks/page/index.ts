@@ -13,6 +13,7 @@ import {
   textField,
 } from './fields'
 import { goldeneyeHomeBlocks } from './home'
+import { stoneBlocks } from './stone'
 
 /*
  * Goldeneye: reusable page blocks (Pages → Content → Add Block).
@@ -989,4 +990,5 @@ export const goldeneyePageBlocks: Block[] = [
   GeCtaBandBlock,
   GeTextBlock,
   ...goldeneyeHomeBlocks,
+  ...stoneBlocks, // Western Valley: home design "Carved in stone"
 ]

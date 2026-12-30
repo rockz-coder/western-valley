@@ -2,11 +2,14 @@ import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import {
+  Albert_Sans,
   Baloo_Da_2,
+  Forum,
   Hind_Siliguri,
   Manrope,
   Marcellus,
   Overpass,
+  Tiro_Bangla,
   Zilla_Slab,
 } from 'next/font/google'
 import { draftMode } from 'next/headers'
@@ -23,6 +26,7 @@ import { InitTheme } from '@/providers/Theme/InitTheme'
 
 import '@/app/(frontend)/globals.css'
 import '@/app/(frontend)/home-town.css' // Western Valley: home design "The living master plan"
+import '@/app/(frontend)/home-stone.css' // Western Valley: home design "Carved in stone"
 
 // Western Valley fonts (owner's Option 3): Marcellus headings, Manrope text,
 // Zilla Slab for the logo words (like the sign).
@@ -44,6 +48,28 @@ const baloo = Baloo_Da_2({
   subsets: ['bengali'],
   weight: 'variable',
   variable: '--font-baloo',
+  display: 'swap',
+  preload: false,
+})
+// The home design "Carved in stone": Forum follows old letters cut into stone
+const forum = Forum({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-forum',
+  display: 'swap',
+  preload: false,
+})
+const albert = Albert_Sans({
+  subsets: ['latin'],
+  weight: 'variable',
+  variable: '--font-albert',
+  display: 'swap',
+  preload: false,
+})
+const tiro = Tiro_Bangla({
+  subsets: ['bengali'],
+  weight: '400',
+  variable: '--font-tiro',
   display: 'swap',
   preload: false,
 })
@@ -91,6 +117,9 @@ export async function SiteDocument({
         hind.variable,
         overpass.variable,
         baloo.variable,
+        forum.variable,
+        albert.variable,
+        tiro.variable,
       )}
       data-locale={locale}
       lang={htmlLang(locale)}

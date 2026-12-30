@@ -7,7 +7,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import type { Header } from '@/payload-types'
 
 import { WesternValleyLogo } from '@/components/WesternValleyLogo'
-import { pathFor, stripLocale } from '@/i18n'
+import { num, pathFor, stripLocale } from '@/i18n'
 import { useLocale, useT } from '@/i18n/client'
 import { linkHref, telHref } from '@/utilities/linkHref'
 import { cn } from '@/utilities/ui'
@@ -109,7 +109,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, projects }) =>
                   href={telHref(contact.phone)}
                 >
                   <PhoneIcon />
-                  {contact.phone}
+                  {num(contact.phone, locale)}
                 </a>
               )}
               {contact?.email && (

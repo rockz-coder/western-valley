@@ -1,7 +1,8 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { useT } from '@/i18n/client'
+import { intlLocale } from '@/i18n'
+import { useLocale, useT } from '@/i18n/client'
 
 import { isValidPhone } from '@/components/property/leads'
 import { cn } from '@/utilities/ui'
@@ -59,13 +60,13 @@ const initialValues = (fields: SimpleFormField[]) =>
 type Day = { value: string; dow: string; num: string }
 
 /** The next 7 days (made in the browser, so the visitor's own "today"). */
-const nextDays = (): Day[] =>
+const nextDays = (lang: string): Day[] =>
   Array.from({ length: 7 }, (_, i) => {
     const d = new Date()
     d.setDate(d.getDate() + i + 1)
     return {
       value: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }),
-      dow: d.toLocaleDateString('en-GB', { weekday: 'short' }),
+      dow: d.toLocaleDateString(lang, { weekday: 'short' }),
       num: String(d.getDate()),
     }
   })
@@ -96,6 +97,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   successText,
 }) => {
   const tr = useT()
+  const lang = intlLocale(useLocale())
   const [values, setValues] = useState<Record<string, string>>(() => initialValues(fields))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -104,8 +106,8 @@ export const LeadForm: React.FC<LeadFormProps> = ({
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- dates depend on the visitor's clock
-    if (fields.some(isDateField)) setDays(nextDays())
-  }, [fields])
+    if (fields.some(isDateField)) setDays(nextDays(lang))
+  }, [fields, lang])
 
   const set = (name: string, value: string) => {
     setValues((v) => ({ ...v, [name]: value }))
@@ -148,7 +150,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
       })
       if (!res.ok) throw new Error(String(res.status))
       const json = (await res.json().catch(() => null)) as { doc?: { id?: number | string } } | null
-      setRef(json?.doc?.id ? `PH-${String(json.doc.id).padStart(5, '0')}` : null)
+      setRef(json?.doc?.id ? `WV-${String(json.doc.id).padStart(5, '0')}` : null)
       setState('sent')
     } catch {
       setState('error')
@@ -185,7 +187,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         <p className="m-0 max-w-[460px] text-[16.5px] text-ge-muted">
           {ref && (
             <>
-              Reference <strong className="tabular-nums text-ge-ink">{ref}</strong>.{' '}
+              {tr('Reference', 'রেফারেন্স')} <strong className="tabular-nums text-ge-ink">{ref}</strong>.{' '}
             </>
           )}
           {successText || tr('We will contact you soon.', 'আমরা শিগগিরই যোগাযোগ করব।')}
@@ -195,7 +197,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           onClick={reset}
           type="button"
         >
-          Send another
+          {tr('Send another', 'আরেকটি পাঠান')}
         </button>
       </div>
     )

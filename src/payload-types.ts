@@ -246,6 +246,14 @@ export interface Page {
     | GeMarqueeBlock
     | GeVisitFormBlock
     | GeNewsBlock
+    | GeStoneTownBlock
+    | GeStoneFactsBlock
+    | GeStonePricesBlock
+    | GeStoneSiteBlock
+    | GeStoneBridgeBlock
+    | GeStonePlanBlock
+    | GeStonePapersBlock
+    | GeStoneVisitBlock
   )[];
   meta?: {
     title?: string | null;
@@ -259,7 +267,7 @@ export interface Page {
   /**
    * Only for home pages. The sections, texts, photos and prices stay the same; this changes how they look.
    */
-  homeDesign?: ('standard' | 'town') | null;
+  homeDesign?: ('standard' | 'town' | 'stone') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -2213,6 +2221,275 @@ export interface GeNewsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStoneTownBlock".
+ */
+export interface GeStoneTownBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading: string;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  buttons?:
+    | {
+        label: string;
+        url: string;
+        style?: ('solid' | 'outline' | 'gold' | 'white' | 'green') | null;
+        id?: string | null;
+      }[]
+    | null;
+  stops?:
+    | {
+        view: 'river' | 'bridge' | 'circle' | 'duplex' | 'plots';
+        /**
+         * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+         */
+        heading: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geStoneTown';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStoneFactsBlock".
+ */
+export interface GeStoneFactsBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  facts?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geStoneFacts';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStonePricesBlock".
+ */
+export interface GeStonePricesBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  rows?:
+    | {
+        kind: 'home' | 'shop';
+        place: string;
+        phase1: number;
+        phase2: number;
+        id?: string | null;
+      }[]
+    | null;
+  booking?: number | null;
+  months?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  note?: string | null;
+  link?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geStonePrices';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStoneSiteBlock".
+ */
+export interface GeStoneSiteBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  image?: (number | null) | Media;
+  film?: string | null;
+  filmText?: string | null;
+  photos?:
+    | {
+        image: number | Media;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geStoneSite';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStoneBridgeBlock".
+ */
+export interface GeStoneBridgeBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  film?: string | null;
+  image?: (number | null) | Media;
+  filmText?: string | null;
+  places?:
+    | {
+        name: string;
+        time: string;
+        minutes: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geStoneBridge';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStonePlanBlock".
+ */
+export interface GeStonePlanBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  image?: (number | null) | Media;
+  caption?: string | null;
+  items?:
+    | {
+        title: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geStonePlan';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStonePapersBlock".
+ */
+export interface GeStonePapersBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  items?:
+    | {
+        title: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  note?: string | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  stepsHeading?: string | null;
+  steps?:
+    | {
+        title: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geStonePapers';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStoneVisitBlock".
+ */
+export interface GeStoneVisitBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  image?: (number | null) | Media;
+  imageText?: string | null;
+  /**
+   * Messages arrive in Form Submissions.
+   */
+  form?: (number | null) | Form;
+  offices?:
+    | {
+        name: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        address?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  phone?: string | null;
+  phone2?: string | null;
+  email?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geStoneVisit';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -2564,6 +2841,14 @@ export interface PagesSelect<T extends boolean = true> {
         geMarquee?: T | GeMarqueeBlockSelect<T>;
         geVisitForm?: T | GeVisitFormBlockSelect<T>;
         geNews?: T | GeNewsBlockSelect<T>;
+        geStoneTown?: T | GeStoneTownBlockSelect<T>;
+        geStoneFacts?: T | GeStoneFactsBlockSelect<T>;
+        geStonePrices?: T | GeStonePricesBlockSelect<T>;
+        geStoneSite?: T | GeStoneSiteBlockSelect<T>;
+        geStoneBridge?: T | GeStoneBridgeBlockSelect<T>;
+        geStonePlan?: T | GeStonePlanBlockSelect<T>;
+        geStonePapers?: T | GeStonePapersBlockSelect<T>;
+        geStoneVisit?: T | GeStoneVisitBlockSelect<T>;
       };
   meta?:
     | T
@@ -3346,6 +3631,188 @@ export interface GeNewsBlockSelect<T extends boolean = true> {
         url?: T;
       };
   count?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStoneTownBlock_select".
+ */
+export interface GeStoneTownBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        style?: T;
+        id?: T;
+      };
+  stops?:
+    | T
+    | {
+        view?: T;
+        heading?: T;
+        text?: T;
+        id?: T;
+      };
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStoneFactsBlock_select".
+ */
+export interface GeStoneFactsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  facts?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStonePricesBlock_select".
+ */
+export interface GeStonePricesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  rows?:
+    | T
+    | {
+        kind?: T;
+        place?: T;
+        phase1?: T;
+        phase2?: T;
+        id?: T;
+      };
+  booking?: T;
+  months?: T;
+  note?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStoneSiteBlock_select".
+ */
+export interface GeStoneSiteBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  image?: T;
+  film?: T;
+  filmText?: T;
+  photos?:
+    | T
+    | {
+        image?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStoneBridgeBlock_select".
+ */
+export interface GeStoneBridgeBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  film?: T;
+  image?: T;
+  filmText?: T;
+  places?:
+    | T
+    | {
+        name?: T;
+        time?: T;
+        minutes?: T;
+        id?: T;
+      };
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStonePlanBlock_select".
+ */
+export interface GeStonePlanBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  image?: T;
+  caption?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStonePapersBlock_select".
+ */
+export interface GeStonePapersBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  note?: T;
+  stepsHeading?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeStoneVisitBlock_select".
+ */
+export interface GeStoneVisitBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  image?: T;
+  imageText?: T;
+  form?: T;
+  offices?:
+    | T
+    | {
+        name?: T;
+        address?: T;
+        id?: T;
+      };
+  phone?: T;
+  phone2?: T;
+  email?: T;
   id?: T;
   blockName?: T;
 }
