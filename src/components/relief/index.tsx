@@ -15,22 +15,26 @@ import { Film } from './Film'
 import { Header, type NavLink } from './Header'
 import { Picker } from './Picker'
 import type { PriceRow } from './plan'
+import { PlanSlide } from './PlanSlide'
 import { PlanZoom } from './PlanZoom'
 import { Prices } from './Prices'
+import { Rising, type Shot, Steps } from './Rising'
 import { Scene } from './Scene'
 
 /*
- * Western Valley: home design "Carved in stone" (Pages → sidebar "Home page design").
- * The real master plan as a model of ivory stone and brass on a garnet table: every plot of the
- * drawing is on it, a chosen size rises in gold, and scrolling flies to the river, the bridge,
- * the commercial circle, the duplex zones and one plot. Own header and footer.
- * The model: ./world.js. Styles: src/app/(frontend)/home-stone.css. Texts: npm run home:stone.
+ * Western Valley: home design "The town across the river" (Pages → sidebar "Home page design").
+ * The real master plan as a green, living 3D town: every plot of the drawing is there, a chosen
+ * size turns to gold and the camera flies to it; scrolling flies on to the river, the bridge, the
+ * commercial circle, the lake and one plot. Own header and footer.
+ * The town: ./world.js. Styles: src/app/(frontend)/home-stone.css. Texts: npm run home:stone.
  */
 
 type LayoutBlock = Page['layout'][number]
 type Block<T extends LayoutBlock['blockType']> = Extract<LayoutBlock, { blockType: T }>
 
 /** number of the camera shot in world.js */
+/** pictures of the town behind the numbers, public/model */
+const TILES = ['tile-top', '', 'tile-road', 'tile-evening']
 const VIEW = { river: 1, bridge: 2, circle: 3, duplex: 4, plots: 5 } as const
 
 const H2: React.FC<{ text?: string | null }> = ({ text }) =>
@@ -101,18 +105,33 @@ export const HomeStone: React.FC<{ blocks: Page['layout']; locale: Locale }> = (
   const cheapest = rows.length ? Math.min(...rows.flatMap((r) => r.phase)) : null
 
   const links: NavLink[] = [
-    prices && { url: '#prices', label: t('Plots & prices', 'প্লট ও দাম') },
     site && { url: '#today', label: t('Site today', 'সাইট এখন') },
-    bridge && { url: '#bridge', label: t('The bridge', 'সেতু') },
     plan && { url: '#plan', label: t('Master plan', 'মাস্টারপ্ল্যান') },
+    prices && { url: '#prices', label: t('Prices', 'দাম') },
+    bridge && { url: '#bridge', label: t('The bridge', 'সেতু') },
     papers && { url: '#papers', label: t('Papers', 'কাগজপত্র') },
   ].filter((l): l is NavLink => !!l)
 
-  const big = asMedia(site?.image)
-  const sitePhotos = (site?.photos || []).filter((p) => asMedia(p.image))
+  const shots: Shot[] = (site?.photos || []).flatMap((p, i): Shot[] => {
+    const m = asMedia(p.image)
+    const key = p.id || String(i)
+    if (p.film) return [{ key, film: p.film, alt: p.text || '', text: p.text, wide: !p.tall }]
+    if (!m?.url) return []
+    return [
+      {
+        key,
+        picture: <Media htmlElement={null} resource={m} size="(max-width: 760px) 48vw, 24vw" />,
+        src: m.url,
+        alt: m.alt || '',
+        text: p.text,
+        wide: (m.width || 1) >= (m.height || 1),
+      },
+    ]
+  })
+  const steps = (site?.steps || []).filter((x) => asMedia(x.image))
   const bridgeImage = asMedia(bridge?.image)
   const planImage = asMedia(plan?.image)
-  const gate = asMedia(visit?.image)
+  const back = asMedia(visit?.image)
   const form = visit?.form && typeof visit.form === 'object' ? (visit.form as Form) : null
   const places = bridge?.places || []
   const far = Math.max(1, ...places.map((p) => p.minutes))
@@ -128,11 +147,22 @@ export const HomeStone: React.FC<{ blocks: Page['layout']; locale: Locale }> = (
 
       {town && (
         <div className="st-town">
-          <Scene>
-            <Pin at={[1601.7 - 1114, 130, 813.7 - 943]} view={0}>
+          <Scene
+            places={(town.stops || []).map(
+              (x) =>
+                ({
+                  river: t('Canals', 'খাল'),
+                  bridge: t('Bridge', 'সেতু'),
+                  circle: t('Business', 'ব্যবসা'),
+                  duplex: t('Lake', 'লেক'),
+                  plots: t('Your plot', 'আপনার প্লট'),
+                })[x.view],
+            )}
+          >
+            <Pin at={[1601.7 - 1114, 118, 813.7 - 943]} view={0}>
               {t('Commercial circle', 'বাণিজ্যিক বৃত্ত')}
             </Pin>
-            <Pin at={[1938 - 1114, 40, 1254 - 943]} view={0}>
+            <Pin at={[1938 - 1114, 44, 1254 - 943]} view={0}>
               {t('Bridge to Mirpur', 'মিরপুরের সেতু')}
             </Pin>
             <Pin at={[60, 24, -560]} view={4}>
@@ -149,15 +179,15 @@ export const HomeStone: React.FC<{ blocks: Page['layout']; locale: Locale }> = (
             </div>
             <Picker from={cheapest} />
           </section>
-          {(town.stops || []).map((s, i) => (
+          {(town.stops || []).map((x, i) => (
             <section
-              className={`st-stop${s.view === 'circle' || s.view === 'plots' ? ' right' : ''}`}
-              data-view={VIEW[s.view]}
-              key={s.id || i}
+              className={`st-stop${x.view === 'circle' || x.view === 'plots' ? ' right' : ''}`}
+              data-view={VIEW[x.view]}
+              key={x.id || i}
             >
               <div className="st-panel">
-                <H2 text={s.heading} />
-                <Words text={s.text} />
+                <H2 text={x.heading} />
+                <Words text={x.text} />
               </div>
             </section>
           ))}
@@ -166,7 +196,7 @@ export const HomeStone: React.FC<{ blocks: Page['layout']; locale: Locale }> = (
       )}
 
       {facts && (
-        <section className="st-sec st-stone st-facts">
+        <section className="st-sec st-facts">
           <div className="st-in">
             <div className="st-lead">
               <H2 text={facts.heading} />
@@ -175,7 +205,14 @@ export const HomeStone: React.FC<{ blocks: Page['layout']; locale: Locale }> = (
             {!!facts.facts?.length && (
               <dl>
                 {facts.facts.map((f, i) => (
-                  <div key={f.id || i}>
+                  <div
+                    key={f.id || i}
+                    style={
+                      TILES[i]
+                        ? ({ '--pic': `url(/model/${TILES[i]}.webp)` } as React.CSSProperties)
+                        : undefined
+                    }
+                  >
                     <dt>{f.label}</dt>
                     <dd>{n(f.value)}</dd>
                   </div>
@@ -186,19 +223,86 @@ export const HomeStone: React.FC<{ blocks: Page['layout']; locale: Locale }> = (
         </section>
       )}
 
+      {site && (
+        <section className="st-rise" id="today">
+          {shots.length > 0 && (
+            <Rising shots={shots}>
+              <H2 text={site.heading} />
+              <Words text={site.text} />
+            </Rising>
+          )}
+          {steps.length > 0 && (
+            <div className="st-in st-lift-w">
+              <H2 text={site.stepsHeading} />
+              <Steps
+                items={steps.map((x, i) => ({
+                  key: x.id || String(i),
+                  picture: (
+                    <Media
+                      htmlElement={null}
+                      resource={asMedia(x.image)!}
+                      size="(max-width: 900px) 90vw, 50vw"
+                    />
+                  ),
+                  title: x.title,
+                  text: x.text,
+                }))}
+              />
+            </div>
+          )}
+        </section>
+      )}
+
+      {plan && (
+        <section className="st-sec st-plan" id="plan">
+          <div className="st-in">
+            <div className="st-lead">
+              <H2 text={plan.heading} />
+              <Words text={plan.text} />
+            </div>
+            <div className="st-plan-g">
+              <figure>
+                <PlanSlide
+                  alt={planImage?.alt || t('Master plan', 'মাস্টারপ্ল্যান')}
+                />
+                {plan.caption && <figcaption>{plan.caption}</figcaption>}
+              </figure>
+              <div>
+                {!!plan.items?.length && (
+                  <ul>
+                    {plan.items.map((p, i) => (
+                      <li key={p.id || i}>
+                        <h3>{p.title}</h3>
+                        {p.text && <p>{n(p.text)}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {planImage?.url && (
+                  <PlanZoom
+                    alt={planImage.alt || t('Master plan', 'মাস্টারপ্ল্যান')}
+                    src={planImage.url}
+                  />
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {prices && rows.length > 0 && (
-        <section className="st-sec st-stone st-prices" id="prices">
+        <section className="st-sec st-prices" id="prices">
           <div className="st-in">
             <Prices
               booking={prices.booking || 0}
               foot={
                 <>
-                  {prices.note && <p className="st-note">{prices.note}</p>}
                   {prices.link?.label && prices.link.url && (
                     <Link className="st-btn" href={prices.link.url} {...linkProps(prices.link.url)}>
                       {prices.link.label}
                     </Link>
                   )}
+                  {prices.note && <p className="st-note">{prices.note}</p>}
                 </>
               }
               months={months.length ? months : [36, 60, 84]}
@@ -211,43 +315,8 @@ export const HomeStone: React.FC<{ blocks: Page['layout']; locale: Locale }> = (
         </section>
       )}
 
-      {site && (
-        <section className="st-site" id="today">
-          {big && (
-            <div className="st-site-top">
-              <Media fill htmlElement={null} imgClassName="st-cover" resource={big} size="100vw" />
-              <div className="st-site-t">
-                <H2 text={site.heading} />
-                <Words text={site.text} />
-              </div>
-            </div>
-          )}
-          <div className="st-strip">
-            {site.film && (
-              <figure className="wide">
-                <Film label={site.filmText || t('Film from the site', 'সাইটের ভিডিও')} src={site.film} />
-                {site.filmText && <figcaption>{site.filmText}</figcaption>}
-              </figure>
-            )}
-            {sitePhotos.map((p, i) => (
-              <figure key={p.id || i}>
-                <Media
-                  fill
-                  htmlElement="div"
-                  className="st-photo"
-                  imgClassName="st-cover"
-                  resource={asMedia(p.image)!}
-                  size="(max-width: 760px) 90vw, 33vw"
-                />
-                {p.text && <figcaption>{p.text}</figcaption>}
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
-
       {bridge && (
-        <section className="st-sec st-dark st-bridge" id="bridge">
+        <section className="st-sec st-bridge" id="bridge">
           <div className="st-in">
             <div className="st-lead">
               <H2 text={bridge.heading} />
@@ -279,47 +348,8 @@ export const HomeStone: React.FC<{ blocks: Page['layout']; locale: Locale }> = (
         </section>
       )}
 
-      {plan && (
-        <section className="st-sec st-stone st-plan" id="plan">
-          <div className="st-in">
-            <div className="st-lead">
-              <H2 text={plan.heading} />
-              <Words text={plan.text} />
-            </div>
-            <div className="st-plan-g">
-              {planImage?.url && (
-                <figure>
-                  <PlanZoom
-                    alt={planImage.alt || t('Master plan', 'মাস্টারপ্ল্যান')}
-                    src={planImage.url}
-                  >
-                    <Media
-                      htmlElement={null}
-                      imgClassName="st-sheet-i"
-                      resource={planImage}
-                      size="(max-width: 1000px) 94vw, 62vw"
-                    />
-                  </PlanZoom>
-                  {plan.caption && <figcaption>{plan.caption}</figcaption>}
-                </figure>
-              )}
-              {!!plan.items?.length && (
-                <ul>
-                  {plan.items.map((p, i) => (
-                    <li key={p.id || i}>
-                      <h3>{p.title}</h3>
-                      {p.text && <p>{n(p.text)}</p>}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
-
       {papers && (
-        <section className="st-sec st-white st-papers" id="papers">
+        <section className="st-sec st-papers" id="papers">
           <div className="st-in">
             <div className="st-papers-l">
               <H2 text={papers.heading} />
@@ -358,7 +388,7 @@ export const HomeStone: React.FC<{ blocks: Page['layout']; locale: Locale }> = (
       )}
 
       {questions.length > 0 && (
-        <section className="st-sec st-stone st-faq" id="questions">
+        <section className="st-sec st-faq" id="questions">
           <div className="st-in">
             <H2 text={faq?.heading} />
             <div>
@@ -389,11 +419,8 @@ export const HomeStone: React.FC<{ blocks: Page['layout']; locale: Locale }> = (
 
       {visit && (
         <section className="st-visit" id="visit">
-          {gate && (
-            <figure className="st-gate">
-              <Media fill htmlElement={null} imgClassName="st-cover" resource={gate} size="100vw" />
-              {visit.imageText && <figcaption>{visit.imageText}</figcaption>}
-            </figure>
+          {back && (
+            <Media fill htmlElement="div" className="st-visit-b" imgClassName="st-cover" resource={back} size="100vw" />
           )}
           <div className="st-in">
             <div className="st-visit-l">

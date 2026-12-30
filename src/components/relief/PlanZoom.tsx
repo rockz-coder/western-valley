@@ -5,11 +5,7 @@ import React, { useRef, useState } from 'react'
 import { useT } from '@/i18n/client'
 
 /** The real drawing: opens full screen, can be enlarged and moved with the mouse or finger. */
-export const PlanZoom: React.FC<{ src: string; alt: string; children: React.ReactNode }> = ({
-  src,
-  alt,
-  children,
-}) => {
+export const PlanZoom: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
   const t = useT()
   const box = useRef<HTMLDialogElement>(null)
   const area = useRef<HTMLDivElement>(null)
@@ -31,7 +27,7 @@ export const PlanZoom: React.FC<{ src: string; alt: string; children: React.Reac
   return (
     <>
       <button
-        className="st-sheet"
+        className="st-btn"
         onClick={() => {
           setOpen(true)
           setZoom(1)
@@ -39,8 +35,7 @@ export const PlanZoom: React.FC<{ src: string; alt: string; children: React.Reac
         }}
         type="button"
       >
-        {children}
-        <span>{t('Open the full drawing', 'পুরো নকশা খুলুন')}</span>
+        {t('Open the full drawing', 'পুরো নকশা খুলুন')}
       </button>
       <dialog aria-label={alt} className="st-zoom" onClose={() => setOpen(false)} ref={box}>
         <div className="st-zoom-b">

@@ -2,7 +2,7 @@ import { getCachedGlobal } from '@/utilities/getGlobals'
 import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import React from 'react'
 
-import { type Locale, pick } from '@/i18n'
+import { type Locale, num, pick } from '@/i18n'
 import type { Footer as FooterType } from '@/payload-types'
 
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
@@ -141,7 +141,7 @@ export async function Footer({ locale = 'en' }: { locale?: Locale }) {
               )}
               {headOffice.phone && (
                 <a className="no-underline hover:text-white" href={telHref(headOffice.phone)}>
-                  {headOffice.phone}
+                  {num(headOffice.phone, locale) /* Western Valley: Bangla digits from the server */}
                 </a>
               )}
               {headOffice.email && (

@@ -23,10 +23,10 @@ export type PriceRow = { kind: 'home' | 'shop'; place: string; phase: [number, n
 export const lakh = (v: number, locale: Locale): string => {
   const big = v >= 100
   const n = num(big ? (v / 100).toFixed(2) : String(Math.round(v * 100) / 100), locale)
-  return locale === 'bn' ? `${n} ${big ? 'কোটি' : 'লাখ'} টাকা` : `৳${n} ${big ? 'crore' : 'lakh'}`
+  return locale === 'bn' ? `${n} ${big ? 'কোটি' : 'লাখ'} টাকা` : `৳ ${n} ${big ? 'crore' : 'lakh'}`
 }
 /** 104167 → "৳1,04,167" */
 export const taka = (v: number, locale: Locale): string => {
   const n = num(Math.round(v).toLocaleString('en-IN'), locale)
-  return locale === 'bn' ? `${n} টাকা` : `৳${n}`
+  return locale === 'bn' ? `${n} টাকা` : `৳ ${n}`
 }

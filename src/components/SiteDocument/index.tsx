@@ -2,14 +2,14 @@ import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import {
-  Albert_Sans,
+  Anek_Bangla,
   Baloo_Da_2,
-  Forum,
+  Funnel_Display,
+  Funnel_Sans,
   Hind_Siliguri,
   Manrope,
   Marcellus,
   Overpass,
-  Tiro_Bangla,
   Zilla_Slab,
 } from 'next/font/google'
 import { draftMode } from 'next/headers'
@@ -26,7 +26,7 @@ import { InitTheme } from '@/providers/Theme/InitTheme'
 
 import '@/app/(frontend)/globals.css'
 import '@/app/(frontend)/home-town.css' // Western Valley: home design "The living master plan"
-import '@/app/(frontend)/home-stone.css' // Western Valley: home design "Carved in stone"
+import '@/app/(frontend)/home-stone.css' // Western Valley: home design "The town across the river"
 
 // Western Valley fonts (owner's Option 3): Marcellus headings, Manrope text,
 // Zilla Slab for the logo words (like the sign).
@@ -51,25 +51,25 @@ const baloo = Baloo_Da_2({
   display: 'swap',
   preload: false,
 })
-// The home design "Carved in stone": Forum follows old letters cut into stone
-const forum = Forum({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-forum',
-  display: 'swap',
-  preload: false,
-})
-const albert = Albert_Sans({
+// The home design "The town across the river"
+const funnel = Funnel_Display({
   subsets: ['latin'],
   weight: 'variable',
-  variable: '--font-albert',
+  variable: '--font-funnel',
   display: 'swap',
   preload: false,
 })
-const tiro = Tiro_Bangla({
+const funnelSans = Funnel_Sans({
+  subsets: ['latin'],
+  weight: 'variable',
+  variable: '--font-funnel-sans',
+  display: 'swap',
+  preload: false,
+})
+const anek = Anek_Bangla({
   subsets: ['bengali'],
-  weight: '400',
-  variable: '--font-tiro',
+  weight: 'variable',
+  variable: '--font-anek',
   display: 'swap',
   preload: false,
 })
@@ -117,9 +117,9 @@ export async function SiteDocument({
         hind.variable,
         overpass.variable,
         baloo.variable,
-        forum.variable,
-        albert.variable,
-        tiro.variable,
+        funnel.variable,
+        funnelSans.variable,
+        anek.variable,
       )}
       data-locale={locale}
       lang={htmlLang(locale)}

@@ -3,74 +3,79 @@
 import React, { useEffect, useState } from 'react'
 
 import { num } from '@/i18n'
-import { useLocale, useT } from '@/i18n/client'
+import { Link, useLocale, useT } from '@/i18n/client'
 
+import { type Choice, choose, onChoice, onTool, runTool } from './events'
 import { DUPLEX, lakh, SIZES } from './plan'
-import { showPlots } from './Scene'
 
-/** The bar under the model: choose a plot size, all plots of that size rise in gold. */
+/** The size finder under the town: the plots of a size turn to gold and the camera flies there. */
 export const Picker: React.FC<{ from: number | null }> = ({ from }) => {
   const t = useT()
   const locale = useLocale()
-  const [kind, setKind] = useState(0)
+  const [now, setNow] = useState<Choice>({ kind: 0 })
   useEffect(() => {
-    const on = (e: Event) => setKind((e as CustomEvent<number>).detail)
-    window.addEventListener('st-pick', on)
-    return () => window.removeEventListener('st-pick', on)
+    const offs = [
+      onChoice(setNow),
+      onTool((what) => what === 'whole' && setNow({ kind: 0 })),
+    ]
+    return () => offs.forEach((off) => off())
   }, [])
-  const size = SIZES.find((s) => s.kind === kind)
+  const { kind, plot } = now
+  const size = SIZES.find((s) => s.kind === (kind === DUPLEX ? 2 : kind))
   const n = (v: number) => num(v, locale)
+  const press = (k: number) => {
+    if (kind === k && !plot) runTool('whole')
+    else choose({ kind: k })
+  }
   return (
-    <div className="st-pick">
-      <p className="st-pick-q">{t('Find your size', 'আপনার মাপ খুঁজুন')}</p>
-      <div aria-label={t('Plot size', 'প্লটের মাপ')} className="st-pick-l" role="group">
+    <div className="st-dock">
+      <div aria-label={t('Plot size', 'প্লটের মাপ')} className="st-dock-l" role="group">
+        <p>{t('Find your plot', 'প্লট খুঁজুন')}</p>
         {SIZES.map((s) => (
-          <button
-            aria-pressed={kind === s.kind}
-            key={s.kind}
-            onClick={() => showPlots(kind === s.kind ? 0 : s.kind)}
-            type="button"
-          >
-            <i style={{ width: s.wide * 0.3, height: s.long * 0.3 }} />
+          <button aria-pressed={kind === s.kind} key={s.kind} onClick={() => press(s.kind)} type="button">
+            <i style={{ width: s.wide * 0.3, height: s.long * 0.26 }} />
             <span>
-              {n(s.katha)} {t('katha', 'কাঠা')}
+              <b>{n(s.katha)}</b> {t('katha', 'কাঠা')}
             </span>
           </button>
         ))}
-        <button
-          aria-pressed={kind === DUPLEX}
-          onClick={() => showPlots(kind === DUPLEX ? 0 : DUPLEX)}
-          type="button"
-        >
+        <button aria-pressed={kind === DUPLEX} onClick={() => press(DUPLEX)} type="button">
           <i className="st-house" />
-          <span>{t('Duplex zone', 'ডুপ্লেক্স জোন')}</span>
+          <span>{t('Duplex', 'ডুপ্লেক্স')}</span>
         </button>
       </div>
-      <p aria-live="polite" className="st-pick-a">
+      <div aria-live="polite" className={`st-dock-a${size ? ' on' : ''}`}>
         {size ? (
           <>
-            <b>
-              {n(size.long)} × {n(size.wide)} {t('ft', 'ফুট')}
-            </b>
-            {from
-              ? t(
-                  `from ${lakh(size.katha * from, 'en')}`,
-                  `${lakh(size.katha * from, 'bn')} থেকে`,
-                )
-              : null}
-          </>
-        ) : kind === DUPLEX ? (
-          <>
-            <b>{t('5 katha plots', '৫ কাঠার প্লট')}</b>
-            {t('three zones on the water', 'পানির ধারে তিনটি জোন')}
+            <p>
+              <b>
+                {plot ? t('This plot: ', 'এই প্লট: ') : ''}
+                {n(size.katha)} {t('katha', 'কাঠা')}
+                {kind === DUPLEX ? t(', duplex zone', ', ডুপ্লেক্স জোন') : ''}
+              </b>
+              <span>
+                {n(size.long)} × {n(size.wide)} {t('ft', 'ফুট')}
+                {from
+                  ? t(
+                      `, from ${lakh(size.katha * from, 'en')}`,
+                      `, ${lakh(size.katha * from, 'bn')} থেকে`,
+                    )
+                  : ''}
+              </span>
+            </p>
+            <Link className="st-btn" href="#prices">
+              {t('See its price', 'দাম দেখুন')}
+            </Link>
           </>
         ) : (
-          <>
-            <b>{t('Every plot is here', 'সব প্লট এখানে')}</b>
-            {t('choose a size to light it up', 'মাপ বেছে নিলে জ্বলে উঠবে')}
-          </>
+          <p>
+            <b>{t('Every plot of the plan is here', 'প্ল্যানের সব প্লট এখানে')}</b>
+            <span>
+              {t('Choose a size, or click a plot in the town', 'মাপ বেছে নিন, বা শহরের কোনো প্লটে ক্লিক করুন')}
+            </span>
+          </p>
         )}
-      </p>
+      </div>
     </div>
   )
 }

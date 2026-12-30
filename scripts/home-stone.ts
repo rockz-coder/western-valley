@@ -1,5 +1,5 @@
 /**
- * Western Valley: the page /home-3 (and /bn/home-3) with the home design "Carved in stone",
+ * Western Valley: the page /home-3 (and /bn/home-3) with the home design "The town across the river",
  * its texts in English and Bangla, its photos (project-sources/western-valley-files) and its form.
  *
  *   npm run home:stone                 save the page as a DRAFT
@@ -60,6 +60,12 @@ const PICTURES = {
   ),
   'wv-site-road.jpg': l('A sand road into the raised land', 'ভরাট জমির ভেতরে বালুর রাস্তা'),
   'wv-site-raised.jpg': l('Wide raised land with marking poles', 'খুঁটি বসানো চওড়া ভরাট জমি'),
+  'wv-site-fill.jpg': l('Sand pouring down a high wall of fresh sand', 'নতুন বালুর উঁচু দেয়াল বেয়ে বালু পড়ছে'),
+  'g02.jpg': l('Dark river sand falling from a pipe onto a white sand hill', 'সাদা বালুর ঢিবির ওপর পাইপ থেকে পড়ছে নদীর বালু'),
+  'g27.jpg': l('Evening sun over the wide sand road of the site', 'সাইটের চওড়া বালুর রাস্তায় সন্ধ্যার সূর্য'),
+  'g31.jpg': l('A long pipe on bamboo stands, water running over the sand', 'বাঁশের খুঁটির ওপর লম্বা পাইপ, বালুর ওপর দিয়ে নামছে পানি'),
+  'g32.jpg': l('The red mouth of the sand pipe from above', 'ওপর থেকে দেখা বালুর পাইপের লাল মুখ'),
+  'wv-town-street.jpg': l('Idea picture: streets with trees, houses and free plots', 'ধারণাচিত্র: গাছঘেরা রাস্তা, বাড়ি ও খালি প্লট'),
   'wv-site-field.jpg': l('Sand filling next to the fields', 'মাঠের পাশে বালু ভরাটের কাজ'),
   'bridge-poster.jpg': l(
     'Design picture of the red arch bridge over the Turag',
@@ -68,10 +74,6 @@ const PICTURES = {
   'wv-master-plan.jpg': l(
     'Master plan of Dhaka Western Valley with all plots, roads, canals and parks',
     'ঢাকা ওয়েস্টার্ন ভ্যালির মাস্টারপ্ল্যান: সব প্লট, রাস্তা, খাল ও পার্ক',
-  ),
-  'wv-gate.jpg': l(
-    'Design picture of the entrance gate of Dhaka Western Valley',
-    'ঢাকা ওয়েস্টার্ন ভ্যালির প্রবেশ তোরণের নকশার ছবি',
   ),
 } as const
 type Pic = Record<keyof typeof PICTURES, number>
@@ -147,27 +149,27 @@ const layout = (pic: Pic, form: number) => [
         view: 'plots',
         heading: l('One of these\n*can be yours.*', 'এর একটি\n*হতে পারে আপনার।*'),
         text: l(
-          'Every block on this model is a plot on the drawing, in its place and its shape. Choose the size, then see what it costs.',
-          'এই মডেলের প্রতিটি খণ্ড নকশার একেকটি প্লট, নিজের জায়গায়, নিজের আকারে। মাপ বেছে নিন, তারপর দেখুন দাম কত।',
+          'Every plot in this town is a plot on the drawing, in its place and its shape. The golden one is only an example.',
+          'এই শহরের প্রতিটি প্লট নকশার একেকটি প্লট, নিজের জায়গায়, নিজের আকারে। সোনালি প্লটটি শুধু উদাহরণ।',
         ),
       },
     ],
     note: l(
-      'Plots, roads and water follow the master plan of 17 March 2024. The buildings on the model are only an idea of how the town could look.',
-      'প্লট, রাস্তা ও পানি ১৭ মার্চ ২০২৪-এর মাস্টারপ্ল্যান অনুযায়ী। মডেলের ভবনগুলো কেবল ধারণা দেওয়ার জন্য।',
+      'Plots, roads and water follow the master plan of 17 March 2024. Houses, trees and boats are only an idea of how it could look.',
+      'প্লট, রাস্তা ও পানি ১৭ মার্চ ২০২৪-এর মাস্টারপ্ল্যান অনুযায়ী। বাড়ি, গাছ ও নৌকা কেবল ধারণা দেওয়ার জন্য।',
     ),
   },
   {
     blockType: 'geStoneFacts',
-    heading: l('A town drawn whole,\nbefore *the first stone.*', 'প্রথম ইটের আগেই\n*পুরো শহরের নকশা।*'),
+    heading: l('A town drawn whole,\nbefore *the first brick.*', 'প্রথম ইটের আগেই\n*পুরো শহরের নকশা।*'),
     text: l(
       'Roads, water, schools, mosques, parks and shops all have their place on one sheet. You choose a plot and already know what will stand around it.',
       'রাস্তা, পানি, স্কুল, মসজিদ, পার্ক, দোকান: সবকিছুর জায়গা একটি নকশায় ঠিক করা। প্লট বাছার সময়ই জানবেন আশপাশে কী হবে।',
     ),
     facts: [
-      { value: l('9,500', '9,500'), label: l('bigha of land, about', 'বিঘা জমি, প্রায়') },
-      { value: l('19,000', '19,000'), label: l('plots in two phases, about', 'প্লট, দুই ফেজে, প্রায়') },
-      { value: l('100 ft', '100 ফুট'), label: l('wide, the largest main road', 'চওড়া সবচেয়ে বড় প্রধান সড়ক') },
+      { value: l('9,500', '9,500'), label: l('bigha of land in the plan, roughly', 'বিঘার মতো জমি নিয়ে পরিকল্পনা') },
+      { value: l('19,000', '19,000'), label: l('plots or so, in two phases', 'টির মতো প্লট, দুই ফেজে') },
+      { value: l('100 ft', '100 ফুট'), label: l('is the width of the largest main road', 'চওড়া সবচেয়ে বড় প্রধান সড়ক') },
       { value: l('2028', '2028'), label: l('is the aim for the first 200 plots of Phase 2', 'সালে ফেজ ২-এর প্রথম ২০০ প্লট বুঝিয়ে দেওয়ার লক্ষ্য') },
     ],
   },
@@ -197,17 +199,32 @@ const layout = (pic: Pic, form: number) => [
     blockType: 'geStoneSite',
     heading: l('The land is\n*rising now.*', 'জমি উঁচু হচ্ছে,\n*এখনই।*'),
     text: l(
-      'River sand comes in through long pipes and lifts the ground, layer by layer. Every picture in this part was taken at the site.',
-      'লম্বা পাইপ দিয়ে নদীর বালু এসে স্তরে স্তরে জমি উঁচু করছে। এই অংশের প্রতিটি ছবি সাইটেই তোলা।',
+      'River sand comes in through long pipes and lifts the ground, layer by layer. Every photo and film on this wall was taken at the site.',
+      'লম্বা পাইপ দিয়ে নদীর বালু এসে স্তরে স্তরে জমি উঁচু করছে। দেয়ালের প্রতিটি ছবি ও ভিডিও সাইটেই তোলা।',
     ),
-    image: pic['wv-site-sunset.jpg'],
-    film: '/film/site-sand.mp4',
-    filmText: l('Sand and water arrive through the pipe', 'পাইপ দিয়ে আসছে বালু আর পানি'),
     photos: [
+      { film: '/film/site-pour.mp4', tall: true, text: l('River sand arrives', 'আসছে নদীর বালু') },
+      { image: pic['wv-site-sunset.jpg'], text: l('Work goes on until sunset', 'কাজ চলে সূর্যাস্ত পর্যন্ত') },
+      { film: '/film/site-blue-pipe.mp4', text: l('Water runs off, sand stays', 'পানি সরে যায়, বালু থেকে যায়') },
       { image: pic['wv-site-pipe.jpg'], text: l('New ground beside the rice fields', 'ধানখেতের পাশে নতুন জমি') },
-      { image: pic['wv-site-raised.jpg'], text: l('Raised land, marked with poles', 'খুঁটি দিয়ে চিহ্নিত ভরাট জমি') },
+      { film: '/film/site-mouth.mp4', tall: true, text: l('The mouth of the pipe', 'পাইপের মুখ') },
+      { image: pic['g27.jpg'], text: l('The sand road in the evening', 'সন্ধ্যায় বালুর রাস্তা') },
+      { image: pic['g31.jpg'], text: l('The pipe rests on bamboo', 'বাঁশের খুঁটিতে পাইপ') },
       { image: pic['wv-site-road.jpg'], text: l('The way in, on fresh sand', 'নতুন বালুর ওপর দিয়ে ঢোকার পথ') },
+      { image: pic['wv-site-fill.jpg'], text: l('A wall of fresh sand', 'নতুন বালুর দেয়াল') },
+      { film: '/film/site-evening.mp4', text: l('Evening shift at the pipe', 'সন্ধ্যায় পাইপের কাজ') },
       { image: pic['wv-site-field.jpg'], text: l('Filling next to open fields', 'খোলা মাঠের পাশে ভরাট') },
+      { image: pic['g02.jpg'], text: l('Layer upon layer', 'স্তরের ওপর স্তর') },
+      { image: pic['g32.jpg'], text: l('Seen from above', 'ওপর থেকে') },
+      { image: pic['wv-site-raised.jpg'], text: l('Raised land, marked with poles', 'খুঁটি দিয়ে চিহ্নিত ভরাট জমি') },
+      { film: '/film/site-water.mp4', tall: true, text: l('The edge of the filled land', 'ভরাট জমির কিনারা') },
+    ],
+    stepsHeading: l('How river sand *becomes a street*', 'নদীর বালু যেভাবে *রাস্তা হয়*'),
+    steps: [
+      { image: pic['wv-site-pipe.jpg'], title: l('Sand comes by pipe', 'পাইপে আসে বালু'), text: l('Sand and river water are pumped over the fields to the low land.', 'মাঠের ওপর দিয়ে বালু আর নদীর পানি পাম্প করে আনা হয় নিচু জমিতে।') },
+      { image: pic['wv-site-fill.jpg'], title: l('The ground comes up', 'জমি উঁচু হয়'), text: l('The water runs off and the sand stays, one layer over the other.', 'পানি সরে যায়, বালু থেকে যায়। এক স্তরের ওপর জমে আরেক স্তর।') },
+      { image: pic['wv-site-road.jpg'], title: l('Ways are marked', 'পথ চিহ্নিত হয়'), text: l('The sand is levelled and poles show the lines. Cars already drive in here.', 'বালু সমান করে খুঁটি দিয়ে সীমানা দেখানো হয়। এখানে এখনই গাড়ি চলে।') },
+      { image: pic['wv-town-street.jpg'], title: l('Then the streets', 'এরপর রাস্তা'), text: l('Roads, drains and plots come next. This picture is an idea of it, not a photo.', 'এরপর রাস্তা, ড্রেন আর প্লট। এই ছবিটি ধারণামাত্র, তোলা ছবি নয়।') },
     ],
   },
   {
@@ -236,8 +253,8 @@ const layout = (pic: Pic, form: number) => [
     blockType: 'geStonePlan',
     heading: l('Read the plan\n*yourself.*', 'নকশাটা\n*নিজেই দেখুন।*'),
     text: l(
-      'This is the drawing behind the stone model. Open it, go close, and find the road in front of your plot.',
-      'পাথরের মডেলটি বানানো হয়েছে এই নকশা থেকে। খুলুন, কাছে যান, প্লটের সামনের রাস্তাটা খুঁজে নিন।',
+      'Pull the line: on one side the drawing, on the other the town made from it. Then open the drawing and find the road in front of your plot.',
+      'মাঝের দাগটি টানুন: এক পাশে নকশা, অন্য পাশে সেই নকশার শহর। তারপর নকশা খুলে প্লটের সামনের রাস্তাটা খুঁজে নিন।',
     ),
     image: pic['wv-master-plan.jpg'],
     caption: l('Master plan, 17 March 2024. The company can change details.', 'মাস্টারপ্ল্যান, ১৭ মার্চ ২০২৪। খুঁটিনাটি বদলাতে পারে।'),
@@ -272,7 +289,7 @@ const layout = (pic: Pic, form: number) => [
     steps: [
       { title: l('See the land', 'জমি দেখুন'), text: l('Tell us a day. We take you to the site and show the block.', 'একটি দিন বলুন। সাইটে নিয়ে গিয়ে ব্লকটি দেখাব।') },
       { title: l('Check the papers', 'কাগজ যাচাই করুন'), text: l('Copies for you and your lawyer.', 'আপনার ও আপনার আইনজীবীর জন্য কপি।') },
-      { title: l('Book the plot', 'প্লট বুক করুন'), text: l('৳20,000 per katha, then the down payment.', 'প্রতি কাঠা 20,000 টাকা, এরপর ডাউন পেমেন্ট।') },
+      { title: l('Book the plot', 'প্লট বুক করুন'), text: l('৳ 20,000 per katha, then the down payment.', 'প্রতি কাঠা 20,000 টাকা, এরপর ডাউন পেমেন্ট।') },
       { title: l('Pay every month', 'মাসে মাসে শোধ করুন'), text: l('36, 60 or 84 installments.', '36, 60 বা 84 কিস্তিতে।') },
       { title: l('Register it', 'রেজিস্ট্রি করুন'), text: l('The process can start when 60% is paid.', '60% শোধ হলে প্রক্রিয়া শুরু করা যায়।') },
     ],
@@ -291,7 +308,7 @@ const layout = (pic: Pic, form: number) => [
       {
         title: l('What is the smallest amount to start with?', 'সবচেয়ে কম কত টাকায় শুরু করা যায়?'),
         text: l(
-          'Booking costs ৳20,000 per katha, so ৳60,000 for a 3 katha plot. The down payment is 1 to 2 lakh taka per katha, and the rest goes into 36, 60 or 84 monthly installments.',
+          'Booking costs ৳ 20,000 per katha, so ৳ 60,000 for a 3 katha plot. The down payment is 1 to 2 lakh taka per katha, and the rest goes into 36, 60 or 84 monthly installments.',
           'বুকিং প্রতি কাঠা ২০,০০০ টাকা, অর্থাৎ ৩ কাঠার প্লটে ৬০,০০০ টাকা। ডাউন পেমেন্ট প্রতি কাঠা ১ থেকে ২ লাখ টাকা, বাকিটা ৩৬, ৬০ বা ৮৪ মাসিক কিস্তিতে।',
         ),
       },
@@ -325,8 +342,8 @@ const layout = (pic: Pic, form: number) => [
       'Leave your number. We call you, agree on a day, and walk the land with you.',
       'নম্বরটি দিন। আমরা ফোন করে দিন ঠিক করব, তারপর একসঙ্গে জমি ঘুরে দেখব।',
     ),
-    image: pic['wv-gate.jpg'],
-    imageText: l('The entrance gate, a design picture', 'প্রবেশ তোরণ, নকশার ছবি'),
+    image: null,
+    imageText: null,
     form,
     offices: [
       {
@@ -383,18 +400,20 @@ const run = async () => {
   for (const [file, alt] of Object.entries(PICTURES) as [keyof typeof PICTURES, L][]) {
     const found = await payload.find({
       collection: 'media',
-      where: { alt: { equals: alt.en } },
+      where: { filename: { equals: file } },
       limit: 1,
       depth: 0,
     })
     if (found.docs[0]) {
       pic[file] = found.docs[0].id
+      // (the alt text of Media has one language only)
+      if (found.docs[0].alt !== alt.en)
+        await payload.update({ collection: 'media', id: found.docs[0].id, data: { alt: alt.en }, context: ctx() })
       continue
     }
     const filePath = path.join(FILES, file)
     if (!fs.existsSync(filePath)) throw new Error(`Picture not found: ${filePath}`)
     const doc = await payload.create({ collection: 'media', data: { alt: alt.en }, filePath, context: ctx() })
-    await payload.update({ collection: 'media', id: doc.id, locale: 'bn', data: { alt: alt.bn }, context: ctx() })
     pic[file] = doc.id
     console.log(`  photo ${doc.filename}`)
   }

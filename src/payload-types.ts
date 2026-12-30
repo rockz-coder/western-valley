@@ -2335,9 +2335,29 @@ export interface GeStoneSiteBlock {
   image?: (number | null) | Media;
   film?: string | null;
   filmText?: string | null;
+  /**
+   * Choose a photo, or write the address of a film.
+   */
   photos?:
     | {
-        image: number | Media;
+        image?: (number | null) | Media;
+        film?: string | null;
+        tall?: boolean | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  stepsHeading?: string | null;
+  steps?:
+    | {
+        image?: (number | null) | Media;
+        title: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
         text?: string | null;
         id?: string | null;
       }[]
@@ -3720,6 +3740,17 @@ export interface GeStoneSiteBlockSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        film?: T;
+        tall?: T;
+        text?: T;
+        id?: T;
+      };
+  stepsHeading?: T;
+  steps?:
+    | T
+    | {
+        image?: T;
+        title?: T;
         text?: T;
         id?: T;
       };

@@ -1,11 +1,12 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { num } from '@/i18n'
 import { useLocale, useT } from '@/i18n/client'
 
-import { lakh, type PriceRow, SIZES, taka } from './plan'
+import { onChoice } from './events'
+import { DUPLEX, lakh, type PriceRow, SIZES, taka } from './plan'
 
 const Chips: React.FC<{
   label: string
@@ -48,6 +49,16 @@ export const Prices: React.FC<{
   const [down, setDown] = useState(1)
   const [term, setTerm] = useState(months.at(-1) || 84)
 
+  // the size chosen in the 3D town is chosen here too
+  useEffect(
+    () =>
+      onChoice(({ kind }) => {
+        const s = SIZES.find((x) => x.kind === (kind === DUPLEX ? 2 : kind))
+        if (s) setKatha(s.katha)
+      }),
+    [],
+  )
+
   const places = rows.filter((r) => r.kind === use)
   const row = places.find((r) => r.place === at) || places.at(-1)
   const size = SIZES.find((s) => s.katha === katha) || SIZES[1]
@@ -71,13 +82,6 @@ export const Prices: React.FC<{
             role="img"
             viewBox="-12 -8 172 128"
           >
-            <defs>
-              <linearGradient id="st-brass" x1="0" x2="1" y1="1" y2="0">
-                <stop offset="0" stopColor="#a8752c" />
-                <stop offset=".55" stopColor="#dcb266" />
-                <stop offset="1" stopColor="#bb873a" />
-              </linearGradient>
-            </defs>
             {[...SIZES].reverse().map((s) => (
               <rect
                 className="st-ghost"
@@ -90,7 +94,6 @@ export const Prices: React.FC<{
             ))}
             <rect
               className="st-plot"
-              fill="url(#st-brass)"
               style={{ width: size.long, height: size.wide, y: 100 - size.wide }}
               x="0"
             />

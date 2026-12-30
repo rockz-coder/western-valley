@@ -3,7 +3,7 @@ import type { Block, Field } from 'payload'
 import { buttonsField, headingField, plainText, simpleLink, textField } from './fields'
 
 /*
- * Western Valley: the sections of the home design "Carved in stone"
+ * Western Valley: the sections of the home design "The town across the river"
  * (Pages → sidebar "Home page design"). Front end: src/components/relief.
  */
 
@@ -20,7 +20,7 @@ const items = (label: string, max: number): Field => ({
 export const GeStoneTownBlock: Block = {
   slug: 'geStoneTown',
   interfaceName: 'GeStoneTownBlock',
-  labels: { singular: 'Stone model of the town', plural: 'Stone models of the town' },
+  labels: { singular: '3D town (first part)', plural: '3D towns (first part)' },
   fields: [
     headingField(undefined, true),
     textField('text', 'Text'),
@@ -164,18 +164,37 @@ export const GeStoneSiteBlock: Block = {
   fields: [
     headingField(),
     textField('text', 'Text'),
-    { name: 'image', type: 'upload', relationTo: 'media', label: 'Big photo' },
-    plainText('film', 'Short film (address of an mp4 file, optional)', { localized: false }),
-    plainText('filmText', 'Words under the film'),
+    // (kept from the first version of this design, not shown any more)
+    { name: 'image', type: 'upload', relationTo: 'media', label: 'Big photo', admin: { hidden: true } },
+    { name: 'film', type: 'text', admin: { hidden: true } },
+    { name: 'filmText', type: 'text', localized: true, admin: { hidden: true } },
     {
       name: 'photos',
       type: 'array',
-      label: 'More photos',
-      maxRows: 8,
+      label: 'Wall of photos and films (they move while the visitor scrolls)',
+      maxRows: 24,
+      admin: { initCollapsed: true, description: 'Choose a photo, or write the address of a film.' },
+      fields: [
+        { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo' },
+        plainText('film', 'or film (address of an mp4 file; a jpg with the same name is its first picture)', {
+          localized: false,
+          placeholder: '/film/site-pour.mp4',
+        }),
+        { name: 'tall', type: 'checkbox', label: 'The film is taller than wide' },
+        plainText('text', 'Words on the picture'),
+      ],
+    },
+    headingField2('stepsHeading', 'Heading of the steps'),
+    {
+      name: 'steps',
+      type: 'array',
+      label: 'How the land is made (steps with a photo)',
+      maxRows: 5,
       admin: { initCollapsed: true },
       fields: [
-        { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo', required: true },
-        plainText('text', 'Words under the photo'),
+        { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo' },
+        plainText('title', 'Title', { required: true }),
+        textField('text', 'Text', undefined, 2),
       ],
     },
   ],
