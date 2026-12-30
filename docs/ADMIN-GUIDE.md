@@ -31,7 +31,7 @@ Open **/admin** and log in. Use the **Locale** switch (top right, English / ব�
 
 ## 7. Papers to download
 
-**Pages → How to buy** and **Pages → Master plan**, block "Drawings + papers": add a picture of a paper with a title and one line of text. Visitors can open it large and download it.
+**Pages → How to buy** and **Pages → Master plan**, block "Drawings and papers": add a picture of a paper with a title and one line of text. Visitors can open it large and download it.
 
 ## 8. Password
 
