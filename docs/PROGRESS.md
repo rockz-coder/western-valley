@@ -361,3 +361,10 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
   4. The RAJUK letter about the bridge says that land at the western approach is marked as water, farmland and flood-flow area. How is the project land marked in the detailed area plan?
   5. Are phone 01324 736 400, the e-mail address and the two offices right? Who gets the messages from the forms?
   6. Facebook / YouTube addresses, WhatsApp number, newer photos from the site.
+
+## Pictures served from the site (30 Dec 2026)
+
+Vercel Blob is blocked on the free (Hobby) plan until 29 Jan 2027: the account used more than 2,000 Blob "advanced operations" (uploads, lists) in 30 days. So every Media file the live site uses is also kept in `public/pictures` (same file names, committed). `next.config.ts` answers `/api/media/file/<name>` from that folder when the file is there (`SITE_PICTURES`); other files still go to Blob.
+- A picture uploaded in the admin now will not work until Blob opens again (or the plan is upgraded). After a new upload, copy its files (all sizes) into `public/pictures` and redeploy.
+- Brochure PDFs are not in git, so their downloads come back only with Blob.
+- Avoid scripts that upload media again: each upload counts.

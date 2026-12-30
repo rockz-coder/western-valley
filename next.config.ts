@@ -1,11 +1,40 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
+import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 import { redirects } from './redirects'
+
+// Goldeneye: Vercel Blob is blocked on the Hobby plan, so the Media files are also kept in
+// public/pictures (same file names). Requests for /api/media/file/<name> are answered from there
+// when the file is in that folder; other files (new uploads) still go to Blob.
+const SITE_PICTURES = (() => {
+  try {
+    return fs.readdirSync(path.join(dirname, 'public/pictures'))
+  } catch {
+    return []
+  }
+})()
+const escapeName = (name: string) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const pictureRewrites = () => {
+  const groups: string[][] = [[]]
+  let length = 0
+  for (const name of SITE_PICTURES) {
+    const part = escapeName(name)
+    if (length + part.length > 1500) {
+      groups.push([])
+      length = 0
+    }
+    groups[groups.length - 1].push(part)
+    length += part.length + 1
+  }
+  return groups
+    .filter((group) => group.length)
+    .map((group) => ({ source: `/api/media/file/:file(${group.join('|')})`, destination: '/pictures/:file' }))
+}
 
 const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -55,6 +84,10 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  // Goldeneye: pictures from public/pictures (see SITE_PICTURES)
+  async rewrites() {
+    return { beforeFiles: pictureRewrites(), afterFiles: [], fallback: [] }
+  },
   redirects,
   turbopack: {
     root: path.resolve(dirname),
